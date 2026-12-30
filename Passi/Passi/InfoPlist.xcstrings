@@ -1,23 +1,47 @@
 {
-  "sourceLanguage" : "it",
-  "strings" : {
-    "NSMotionUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passi uses motion data to count your steps, distance, and floors."
+  "sourceLanguage": "it",
+  "strings": {
+    "NSMotionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passi usa il movimento per contare i passi, la distanza e i piani."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passi usa il movimento per contare i passi, la distanza e i piani."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passi uses motion data to count your steps, distance, and floors."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passi usa el movimiento para contar los pasos, la distancia y los pisos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passi utilise le mouvement pour compter les pas, la distance et les étages."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passi nutzt Bewegungsdaten, um Schritte, Distanz und Etagen zu zählen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Passi usa o movimento para contar passos, distância e andares."
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

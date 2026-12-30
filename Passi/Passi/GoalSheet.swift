@@ -30,15 +30,18 @@ struct GoalSheet: View {
                     }
                 }
 
-                HStack(spacing: 8) {
+                // Two by two: four formatted numbers on one line wrap "12.000" on small screens.
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                     ForEach(presets, id: \.self) { preset in
                         Button {
                             draft = preset
                         } label: {
                             Text(Formatting.steps(preset))
-                                .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 8)
+                                .font(.system(.body, design: .rounded).weight(.semibold))
+                                .monospacedDigit()
+                                .lineLimit(1)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 12)
                                 .foregroundStyle(draft == preset ? Theme.paper : Theme.ink)
                                 .background(draft == preset ? Theme.ink : Theme.card, in: Capsule())
                         }

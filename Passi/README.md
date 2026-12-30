@@ -1,6 +1,8 @@
 # Passi
 
-Contapassi per iPhone. Una schermata, il totale di oggi, la settimana.
+Contapassi per iPhone. Una schermata, il totale di oggi, la settimana e i riconoscimenti.
+
+L’interfaccia segue la lingua dell’iPhone: italiano, inglese, spagnolo, francese, tedesco e portoghese.
 
 Passi legge il sensore di movimento dell’iPhone. Non usa Salute e non richiede entitlement speciali, così SideStore può firmarla anche con un Apple ID gratuito.
 

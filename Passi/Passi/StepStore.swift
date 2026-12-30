@@ -19,6 +19,8 @@ final class StepStore: ObservableObject {
     @Published private(set) var access: AccessState = .unknown
     @Published private(set) var goal: Int
     @Published private(set) var celebrationCount = 0
+    @Published private(set) var achievements: AchievementRecord
+    @Published private(set) var achievementUnlockCount = 0
 
     private let pedometer = CMPedometer()
     private let defaults: UserDefaults
@@ -35,6 +37,7 @@ final class StepStore: ObservableObject {
         self.calendar = calendar
         self.goal = GoalStore.load(defaults: defaults)
         self.week = Self.emptyWeek(calendar: calendar)
+        self.achievements = AchievementStore.load(defaults: defaults)
     }
 
     func start() {
@@ -117,6 +120,7 @@ final class StepStore: ObservableObject {
         floors = sample?.floors
         week = await loadWeek()
         evaluateCelebration()
+        evaluateAchievements()
     }
 
     private func loadWeek() async -> [DaySteps] {
@@ -181,6 +185,18 @@ final class StepStore: ObservableObject {
             week[index] = DaySteps(date: week[index].date, steps: sample.steps)
         }
         evaluateCelebration()
+        evaluateAchievements()
+    }
+
+    private func evaluateAchievements() {
+        var record = achievements
+        let fresh = AchievementEngine.evaluate(record: &record, today: Date(), todaySteps: steps, week: week, goal: goal, calendar: calendar)
+        guard record != achievements else { return }
+        achievements = record
+        AchievementStore.save(record, defaults: defaults)
+        if !fresh.isEmpty {
+            achievementUnlockCount += 1
+        }
     }
 
     private func primePedometerPermission() async {
@@ -251,6 +267,7 @@ final class StepStore: ObservableObject {
             guard let day = calendar.date(byAdding: .day, value: index - 6, to: today) else { return nil }
             return DaySteps(date: day, steps: value)
         }
+        evaluateAchievements()
     }
     #endif
 }
