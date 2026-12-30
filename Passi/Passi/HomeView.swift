@@ -47,8 +47,8 @@ struct HomeView: View {
         .sheet(isPresented: $showAchievements) {
             AchievementsView()
         }
-        .sensoryFeedback(.success, trigger: store.celebrationCount)
-        .sensoryFeedback(.success, trigger: store.achievementUnlockCount)
+        // One haptic per update: reaching the goal often unlocks an achievement in the same refresh.
+        .sensoryFeedback(.success, trigger: store.celebrationCount + store.achievementUnlockCount)
     }
 
     private var achievementsButton: some View {
