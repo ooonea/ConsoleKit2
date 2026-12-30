@@ -24,6 +24,7 @@ final class StepStore: ObservableObject {
     private let defaults: UserDefaults
     private let calendar: Calendar
     private var refreshTask: Task<Void, Never>?
+    private var liveUpdatesStart: Date?
     private var dayBoundaryObservers: [NSObjectProtocol] = []
     private var usingDemo = false
 
@@ -106,6 +107,10 @@ final class StepStore: ObservableObject {
 
     private func loadTodayAndWeek() async {
         let start = calendar.startOfDay(for: Date())
+        // Midnight can move while the app is suspended, without a notification reaching it.
+        if liveUpdatesStart != start {
+            startPedometerUpdates()
+        }
         let sample = await queryPedometer(from: start, to: Date())
         steps = sample?.steps ?? 0
         distanceMeters = sample?.distance
@@ -143,6 +148,7 @@ final class StepStore: ObservableObject {
 
     private func stopLiveUpdates() {
         pedometer.stopUpdates()
+        liveUpdatesStart = nil
         refreshTask?.cancel()
         refreshTask = nil
     }
@@ -151,17 +157,18 @@ final class StepStore: ObservableObject {
         guard CMPedometer.isStepCountingAvailable() else { return }
         pedometer.stopUpdates()
         let start = calendar.startOfDay(for: Date())
+        liveUpdatesStart = start
         pedometer.startUpdates(from: start) { [weak self] data, _ in
             guard let data else { return }
             let sample = PedometerSample(data)
             Task { @MainActor in
-                self?.applyLivePedometer(sample)
+                self?.applyLivePedometer(sample, since: start)
             }
         }
     }
 
-    private func applyLivePedometer(_ sample: PedometerSample) {
-        guard access == .ready else { return }
+    private func applyLivePedometer(_ sample: PedometerSample, since start: Date) {
+        guard access == .ready, start == calendar.startOfDay(for: Date()) else { return }
         steps = sample.steps
         if let distance = sample.distance {
             distanceMeters = distance
@@ -218,7 +225,6 @@ final class StepStore: ObservableObject {
         steps = 0
         distanceMeters = nil
         floors = nil
-        startPedometerUpdates()
         await loadTodayAndWeek()
     }
 
