@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "it",
+  "strings" : {
+    "NSMotionUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passi uses motion data to count your steps, distance, and floors."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passi usa il movimento per contare i passi, la distanza e i piani."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
