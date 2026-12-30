@@ -1,0 +1,20 @@
+import SwiftUI
+
+@main
+struct PassiApp: App {
+    @StateObject private var store = StepStore()
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(store)
+                .task { store.start() }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active {
+                        Task { await store.refresh() }
+                    }
+                }
+        }
+    }
+}
