@@ -141,6 +141,7 @@ final class StepStore: ObservableObject {
         refreshTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(45))
+                guard !Task.isCancelled else { return }
                 await self?.loadTodayAndWeek()
             }
         }
