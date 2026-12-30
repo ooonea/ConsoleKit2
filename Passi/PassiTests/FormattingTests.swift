@@ -25,7 +25,9 @@ final class FormattingTests: XCTestCase {
 
     func testItalianStepGrouping() {
         let locale = Locale(identifier: "it_IT")
-        XCTAssertEqual(Formatting.steps(8432, locale: locale), "8.432")
+        // CLDR groups Italian numbers only from five digits up.
+        XCTAssertEqual(Formatting.steps(8_432, locale: locale), "8432")
+        XCTAssertEqual(Formatting.steps(10_000, locale: locale), "10.000")
     }
 }
 
