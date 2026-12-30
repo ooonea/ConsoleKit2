@@ -13,9 +13,10 @@ enum GoalStore {
         defaults.set(Formatting.clampGoal(goal), forKey: key)
     }
 
+    /// Zero-padded, so stamps sort chronologically.
     static func dayStamp(for date: Date, calendar: Calendar = .current) -> String {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
-        return "\(parts.year ?? 0)-\(parts.month ?? 0)-\(parts.day ?? 0)"
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 
     static func shouldCelebrate(steps: Int, goal: Int, now: Date = Date(), defaults: UserDefaults = .standard, calendar: Calendar = .current) -> Bool {

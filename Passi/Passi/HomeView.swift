@@ -4,6 +4,7 @@ struct HomeView: View {
     @EnvironmentObject private var store: StepStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showGoal = false
+    @State private var showAchievements = false
 
     private var progress: Double {
         Formatting.progress(steps: store.steps, goal: store.goal)
@@ -12,29 +13,69 @@ struct HomeView: View {
     var body: some View {
         ZStack {
             Theme.paper.ignoresSafeArea()
-            VStack(spacing: 0) {
-                header
-                Spacer(minLength: 12)
-                ring
-                goalButton
-                    .padding(.top, 22)
-                Spacer(minLength: 18)
-                metrics
-                weekStrip
-                    .padding(.top, 22)
+            GeometryReader { proxy in
+                ScrollView {
+                    VStack(spacing: 0) {
+                        header
+                        Spacer(minLength: 12)
+                        ring
+                        goalButton
+                            .padding(.top, 22)
+                        Spacer(minLength: 18)
+                        metrics
+                        weekStrip
+                            .padding(.top, 22)
+                        achievementsButton
+                            .padding(.top, 18)
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
+                    .padding(.bottom, 18)
+                    // Fill the screen when it fits; scroll on small phones or with large text.
+                    .frame(minHeight: proxy.size.height)
+                }
+                .scrollBounceBehavior(.basedOnSize)
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 12)
-            .padding(.bottom, 18)
         }
         .sheet(isPresented: $showGoal) {
             GoalSheet(goal: store.goal) { newGoal in
                 store.updateGoal(newGoal)
             }
-            .presentationDetents([.medium])
+            .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
-        .sensoryFeedback(.success, trigger: store.celebrationCount)
+        .sheet(isPresented: $showAchievements) {
+            AchievementsView()
+        }
+        // One haptic per update: reaching the goal often unlocks an achievement in the same refresh.
+        .sensoryFeedback(.success, trigger: store.celebrationCount + store.achievementUnlockCount)
+    }
+
+    private var achievementsButton: some View {
+        Button {
+            showAchievements = true
+        } label: {
+            HStack {
+                Text(Copy.achievements)
+                    .font(.system(.body, design: .rounded).weight(.medium))
+                    .foregroundStyle(Theme.ink)
+                Spacer()
+                Text(Copy.unlockedCount(unlockedAchievements, AchievementID.allCases.count))
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(Theme.muted)
+                Image(systemName: "chevron.right")
+                    .font(.system(.footnote, design: .rounded).weight(.semibold))
+                    .foregroundStyle(Theme.muted)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var unlockedAchievements: Int {
+        AchievementID.allCases.filter(store.achievements.isUnlocked).count
     }
 
     private var header: some View {

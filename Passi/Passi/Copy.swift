@@ -1,53 +1,68 @@
 import Foundation
 
+/// Testi dell'interfaccia. Le traduzioni sono in `Localizable.xcstrings`.
 enum Copy {
-    private static var italian: Bool {
-        Locale.current.language.languageCode?.identifier == "it"
+    static var steps: String { String(localized: "steps", defaultValue: "passi") }
+    static var stepsToday: String { String(localized: "stepsToday", defaultValue: "passi oggi") }
+    static func ofGoal(_ goal: String) -> String {
+        String(localized: "ofGoal", defaultValue: "di \(goal)")
     }
-
-    static func text(_ italianText: String, _ english: String) -> String {
-        italian ? italianText : english
-    }
-
-    static var today: String { text("oggi", "today") }
-    static var steps: String { text("passi", "steps") }
-    static var stepsToday: String { text("passi oggi", "steps today") }
-    static func ofGoal(_ goal: String) -> String { text("di \(goal)", "of \(goal)") }
-    static var distance: String { text("distanza", "distance") }
-    static var floors: String { text("piani", "floors") }
-    static var week: String { text("settimana", "week") }
-    static var goal: String { text("obiettivo", "goal") }
-    static var goalTitle: String { text("Obiettivo giornaliero", "Daily goal") }
-    static var goalHint: String { text("Tocca per cambiare", "Tap to change") }
-    static var save: String { text("Salva", "Save") }
-    static var cancel: String { text("Annulla", "Cancel") }
-    static var allowTitle: String { text("I tuoi passi,\nin un colpo d’occhio.", "Your steps,\nat a glance.") }
+    static var distance: String { String(localized: "distance", defaultValue: "distanza") }
+    static var floors: String { String(localized: "floors", defaultValue: "piani") }
+    static var week: String { String(localized: "week", defaultValue: "settimana") }
+    static var goalTitle: String { String(localized: "goalTitle", defaultValue: "Obiettivo") }
+    static var goalHint: String { String(localized: "goalHint", defaultValue: "Tocca per cambiare") }
+    static var save: String { String(localized: "save", defaultValue: "Salva") }
+    static var cancel: String { String(localized: "cancel", defaultValue: "Annulla") }
+    static var done: String { String(localized: "done", defaultValue: "Fine") }
+    static var allowTitle: String { String(localized: "allowTitle", defaultValue: "I tuoi passi,\nin un colpo d’occhio.") }
     static var allowBody: String {
-        text(
-            "Passi usa il sensore di movimento dell’iPhone per contare i passi di oggi. I dati restano sul telefono.",
-            "Passi uses the iPhone motion sensor to count today’s steps. The data stays on the phone."
-        )
+        String(localized: "allowBody", defaultValue: "Passi usa il sensore di movimento dell’iPhone per contare i passi di oggi. I dati restano sul telefono.")
     }
-    static var allowAction: String { text("Consenti accesso", "Allow access") }
-    static var deniedTitle: String { text("Accesso spento", "Access is off") }
+    static var allowAction: String { String(localized: "allowAction", defaultValue: "Consenti accesso") }
+    static var deniedTitle: String { String(localized: "deniedTitle", defaultValue: "Accesso spento") }
     static var deniedBody: String {
-        text(
-            "Senza accesso a Movimento non posso contare i passi. Puoi riattivarlo da Impostazioni.",
-            "Without Motion access I cannot count steps. You can turn it back on in Settings."
-        )
+        String(localized: "deniedBody", defaultValue: "Senza accesso a Movimento non posso contare i passi. Puoi riattivarlo da Impostazioni.")
     }
-    static var openSettings: String { text("Apri Impostazioni", "Open Settings") }
-    static var unavailableTitle: String { text("Sensore non disponibile", "Sensor unavailable") }
+    static var openSettings: String { String(localized: "openSettings", defaultValue: "Apri Impostazioni") }
+    static var unavailableTitle: String { String(localized: "unavailableTitle", defaultValue: "Sensore non disponibile") }
     static var unavailableBody: String {
-        text(
-            "Questo dispositivo non fornisce i passi. Apri Passi su un iPhone.",
-            "This device does not provide step data. Open Passi on an iPhone."
-        )
+        String(localized: "unavailableBody", defaultValue: "Questo dispositivo non fornisce i passi. Apri Passi su un iPhone.")
     }
-    static var retry: String { text("Riprova", "Try again") }
-    static var goalReached: String { text("Obiettivo raggiunto", "Goal reached") }
-    static func remaining(_ steps: String) -> String { text("mancano \(steps)", "\(steps) to go") }
+    static var retry: String { String(localized: "retry", defaultValue: "Riprova") }
+    static var goalReached: String { String(localized: "goalReached", defaultValue: "Obiettivo raggiunto") }
+    static func remaining(_ steps: String) -> String {
+        String(localized: "remaining", defaultValue: "mancano \(steps)")
+    }
     static func stepsAccessibility(_ steps: String, _ goal: String) -> String {
-        text("\(steps) passi oggi, obiettivo \(goal)", "\(steps) steps today, goal \(goal)")
+        String(localized: "stepsAccessibility", defaultValue: "\(steps) passi oggi, obiettivo \(goal)")
+    }
+    static var achievements: String { String(localized: "achievements", defaultValue: "Riconoscimenti") }
+    static func unlockedCount(_ unlocked: Int, _ total: Int) -> String {
+        String(localized: "unlockedCount", defaultValue: "\(unlocked) di \(total) sbloccati")
+    }
+    static func achievementTitle(_ id: AchievementID) -> String {
+        switch id {
+        case .firstSteps: String(localized: "achievement.firstSteps.title", defaultValue: "Primi passi")
+        case .fiveThousand: String(localized: "achievement.fiveThousand.title", defaultValue: "Buon passo")
+        case .tenThousand: String(localized: "achievement.tenThousand.title", defaultValue: "Diecimila")
+        case .twentyThousand: String(localized: "achievement.twentyThousand.title", defaultValue: "Ventimila")
+        case .streak3: String(localized: "achievement.streak3.title", defaultValue: "Tre di fila")
+        case .streak7: String(localized: "achievement.streak7.title", defaultValue: "Settimana piena")
+        case .fiftyKWeek: String(localized: "achievement.fiftyKWeek.title", defaultValue: "Cinquantamila")
+        case .hundredKTotal: String(localized: "achievement.hundredKTotal.title", defaultValue: "Centomila")
+        }
+    }
+    static func achievementDetail(_ id: AchievementID) -> String {
+        switch id {
+        case .firstSteps: String(localized: "achievement.firstSteps.detail", defaultValue: "Registra i primi passi della giornata")
+        case .fiveThousand: String(localized: "achievement.fiveThousand.detail", defaultValue: "Fai 5.000 passi in un giorno")
+        case .tenThousand: String(localized: "achievement.tenThousand.detail", defaultValue: "Fai 10.000 passi in un giorno")
+        case .twentyThousand: String(localized: "achievement.twentyThousand.detail", defaultValue: "Fai 20.000 passi in un giorno")
+        case .streak3: String(localized: "achievement.streak3.detail", defaultValue: "Raggiungi l’obiettivo per 3 giorni di fila")
+        case .streak7: String(localized: "achievement.streak7.detail", defaultValue: "Raggiungi l’obiettivo per 7 giorni di fila")
+        case .fiftyKWeek: String(localized: "achievement.fiftyKWeek.detail", defaultValue: "Fai 50.000 passi in 7 giorni")
+        case .hundredKTotal: String(localized: "achievement.hundredKTotal.detail", defaultValue: "Raggiungi 100.000 passi da quando usi Passi")
+        }
     }
 }
