@@ -34,9 +34,7 @@ struct HomeView: View {
             .presentationDetents([.medium])
             .presentationDragIndicator(.visible)
         }
-        .sensoryFeedback(.success, trigger: store.celebrateGoal) { _, newValue in
-            newValue
-        }
+        .sensoryFeedback(.success, trigger: store.celebrationCount)
     }
 
     private var header: some View {
@@ -105,7 +103,7 @@ struct HomeView: View {
             return Copy.goalReached
         }
         let missing = max(0, store.goal - store.steps)
-        return "\(Formatting.steps(missing)) \(Copy.remaining)"
+        return Copy.remaining(Formatting.steps(missing))
     }
 
     private var metrics: some View {

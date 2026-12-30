@@ -18,18 +18,18 @@ final class StepStore: ObservableObject {
     @Published private(set) var week: [DaySteps] = []
     @Published private(set) var access: AccessState = .unknown
     @Published private(set) var goal: Int
-    @Published var celebrateGoal = false
+    @Published private(set) var celebrationCount = 0
 
     private let pedometer = CMPedometer()
     private let defaults: UserDefaults
     private let calendar: Calendar
     private var refreshTask: Task<Void, Never>?
-    private var dayChangeObserver: NSObjectProtocol?
+    private var dayBoundaryObservers: [NSObjectProtocol] = []
     private var usingDemo = false
 
     private let requestedKey = "passi.didRequestAccess"
 
-    init(defaults: UserDefaults = .standard, calendar: Calendar = .current) {
+    init(defaults: UserDefaults = .standard, calendar: Calendar = .autoupdatingCurrent) {
         self.defaults = defaults
         self.calendar = calendar
         self.goal = GoalStore.load(defaults: defaults)
@@ -37,7 +37,7 @@ final class StepStore: ObservableObject {
     }
 
     func start() {
-        observeDayChanges()
+        observeDayBoundaries()
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-PassiDemo") {
             applyDemo()
@@ -196,25 +196,30 @@ final class StepStore: ObservableObject {
     private func evaluateCelebration() {
         if GoalStore.shouldCelebrate(steps: steps, goal: goal, defaults: defaults, calendar: calendar) {
             GoalStore.markCelebrated(defaults: defaults, calendar: calendar)
-            celebrateGoal = true
+            celebrationCount += 1
         }
     }
 
-    private func observeDayChanges() {
-        guard dayChangeObserver == nil else { return }
-        dayChangeObserver = NotificationCenter.default.addObserver(
-            forName: .NSCalendarDayChanged,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor in
-                self?.steps = 0
-                self?.distanceMeters = nil
-                self?.floors = nil
-                self?.startPedometerUpdates()
-                await self?.loadTodayAndWeek()
+    /// Midnight moves when the day changes and when the time zone changes.
+    private func observeDayBoundaries() {
+        guard dayBoundaryObservers.isEmpty else { return }
+        let names: [Notification.Name] = [.NSCalendarDayChanged, .NSSystemTimeZoneDidChange]
+        dayBoundaryObservers = names.map { name in
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in
+                    await self?.restartDay()
+                }
             }
         }
+    }
+
+    private func restartDay() async {
+        guard access == .ready, !usingDemo else { return }
+        steps = 0
+        distanceMeters = nil
+        floors = nil
+        startPedometerUpdates()
+        await loadTodayAndWeek()
     }
 
     private static func emptyWeek(calendar: Calendar) -> [DaySteps] {

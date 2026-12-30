@@ -46,7 +46,7 @@ enum Copy {
     }
     static var retry: String { text("Riprova", "Try again") }
     static var goalReached: String { text("Obiettivo raggiunto", "Goal reached") }
-    static var remaining: String { text("mancano", "to go") }
+    static func remaining(_ steps: String) -> String { text("mancano \(steps)", "\(steps) to go") }
     static func stepsAccessibility(_ steps: String, _ goal: String) -> String {
         text("\(steps) passi oggi, obiettivo \(goal)", "\(steps) steps today, goal \(goal)")
     }
