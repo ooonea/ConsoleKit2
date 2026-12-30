@@ -193,7 +193,9 @@ final class StepStore: ObservableObject {
         let fresh = AchievementEngine.evaluate(record: &record, today: Date(), todaySteps: steps, week: week, goal: goal, calendar: calendar)
         guard record != achievements else { return }
         achievements = record
-        AchievementStore.save(record, defaults: defaults)
+        if !usingDemo {
+            AchievementStore.save(record, defaults: defaults)
+        }
         if !fresh.isEmpty {
             achievementUnlockCount += 1
         }
@@ -256,6 +258,7 @@ final class StepStore: ObservableObject {
     #if DEBUG
     private func applyDemo() {
         usingDemo = true
+        achievements = AchievementRecord()
         access = .ready
         steps = 8_432
         distanceMeters = 6_180

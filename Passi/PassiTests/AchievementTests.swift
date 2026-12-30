@@ -37,15 +37,46 @@ final class AchievementTests: XCTestCase {
     }
 
     func testStreakCountsBackwardsAndTodayInProgressDoesNotBreakIt() {
-        let start = calendar.startOfDay(for: today)
-        var days: [Date: Int] = [start: 2_000]
+        var record = AchievementRecord()
+        record.creditedByDay[GoalStore.dayStamp(for: today, calendar: calendar)] = 2_000
         for offset in 1...3 {
-            days[day(-offset, from: start)] = 10_500
+            record.creditedByDay[GoalStore.dayStamp(for: day(-offset, from: today), calendar: calendar)] = 10_500
         }
-        XCTAssertEqual(AchievementEngine.currentStreak(days: days, today: start, goal: 10_000, calendar: calendar), 3)
+        XCTAssertEqual(AchievementEngine.currentStreak(record: record, today: today, goal: 10_000, calendar: calendar), 3)
 
-        days[start] = 10_000
-        XCTAssertEqual(AchievementEngine.currentStreak(days: days, today: start, goal: 10_000, calendar: calendar), 4)
+        record.creditedByDay[GoalStore.dayStamp(for: today, calendar: calendar)] = 10_000
+        XCTAssertEqual(AchievementEngine.currentStreak(record: record, today: today, goal: 10_000, calendar: calendar), 4)
+    }
+
+    func testSevenDayStreakEndingYesterdayUnlocks() {
+        var record = AchievementRecord()
+        record.creditedByDay[GoalStore.dayStamp(for: day(-7, from: today), calendar: calendar)] = 10_500
+        let week = (1...6).map { DaySteps(date: day(-$0, from: today), steps: 10_500) }
+        let fresh = AchievementEngine.evaluate(record: &record, today: today, todaySteps: 100, week: week, goal: 10_000, calendar: calendar)
+        XCTAssertTrue(fresh.contains(.streak7))
+    }
+
+    func testTotalIsNotRecountedAcrossMonthAndYearChanges() {
+        var record = AchievementRecord()
+        let start = calendar.date(from: DateComponents(year: 2026, month: 9, day: 20, hour: 10))!
+        let dayCount = 130
+        for current in 0..<dayCount {
+            let now = day(current, from: start)
+            let week = (0..<min(7, current + 1)).map { DaySteps(date: day(-$0, from: now), steps: 100) }
+            _ = AchievementEngine.evaluate(record: &record, today: now, todaySteps: 100, week: week, goal: 10_000, calendar: calendar)
+        }
+        XCTAssertEqual(record.totalSteps, dayCount * 100)
+        XCTAssertEqual(record.creditedByDay.count, AchievementEngine.creditedDayLimit)
+    }
+
+    func testInterpolatedTextIsTranslated() throws {
+        let expected = ["it": "di 10", "en": "of 10", "es": "de 10", "fr": "sur 10", "de": "von 10", "pt": "de 10"]
+        for (language, text) in expected {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"), language)
+            let bundle = try XCTUnwrap(Bundle(path: path))
+            let format = bundle.localizedString(forKey: "ofGoal", value: "missing", table: nil)
+            XCTAssertEqual(String(format: format, "10"), text)
+        }
     }
 
     func testUnlockedAchievementsStayUnlocked() {

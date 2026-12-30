@@ -5,7 +5,7 @@ enum Copy {
     static var steps: String { String(localized: "steps", defaultValue: "passi") }
     static var stepsToday: String { String(localized: "stepsToday", defaultValue: "passi oggi") }
     static func ofGoal(_ goal: String) -> String {
-        String(localized: "ofGoal \(goal)", defaultValue: "di \(goal)")
+        String(localized: "ofGoal", defaultValue: "di \(goal)")
     }
     static var distance: String { String(localized: "distance", defaultValue: "distanza") }
     static var floors: String { String(localized: "floors", defaultValue: "piani") }
@@ -32,14 +32,14 @@ enum Copy {
     static var retry: String { String(localized: "retry", defaultValue: "Riprova") }
     static var goalReached: String { String(localized: "goalReached", defaultValue: "Obiettivo raggiunto") }
     static func remaining(_ steps: String) -> String {
-        String(localized: "remaining \(steps)", defaultValue: "mancano \(steps)")
+        String(localized: "remaining", defaultValue: "mancano \(steps)")
     }
     static func stepsAccessibility(_ steps: String, _ goal: String) -> String {
-        String(localized: "stepsAccessibility \(steps) \(goal)", defaultValue: "\(steps) passi oggi, obiettivo \(goal)")
+        String(localized: "stepsAccessibility", defaultValue: "\(steps) passi oggi, obiettivo \(goal)")
     }
     static var achievements: String { String(localized: "achievements", defaultValue: "Riconoscimenti") }
     static func unlockedCount(_ unlocked: Int, _ total: Int) -> String {
-        String(localized: "unlockedCount \(unlocked) \(total)", defaultValue: "\(unlocked) di \(total) sbloccati")
+        String(localized: "unlockedCount", defaultValue: "\(unlocked) di \(total) sbloccati")
     }
     static func achievementTitle(_ id: AchievementID) -> String {
         switch id {

@@ -83,7 +83,7 @@
         }
       }
     },
-    "ofGoal %@": {
+    "ofGoal": {
       "extractionState": "manual",
       "localizations": {
         "it": {
@@ -862,7 +862,7 @@
         }
       }
     },
-    "remaining %@": {
+    "remaining": {
       "extractionState": "manual",
       "localizations": {
         "it": {
@@ -903,7 +903,7 @@
         }
       }
     },
-    "stepsAccessibility %@ %@": {
+    "stepsAccessibility": {
       "extractionState": "manual",
       "localizations": {
         "it": {
@@ -985,7 +985,7 @@
         }
       }
     },
-    "unlockedCount %lld %lld": {
+    "unlockedCount": {
       "extractionState": "manual",
       "localizations": {
         "it": {

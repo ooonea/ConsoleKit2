@@ -34,10 +34,14 @@ struct AchievementRecord: Codable, Equatable, Sendable {
     func isUnlocked(_ id: AchievementID) -> Bool {
         unlocked[id.rawValue] != nil
     }
+
+    func steps(on day: Date, calendar: Calendar) -> Int {
+        creditedByDay[GoalStore.dayStamp(for: day, calendar: calendar)] ?? 0
+    }
 }
 
 enum AchievementEngine {
-    /// Days of history kept for crediting. The pedometer itself keeps about seven.
+    /// Days of history kept for crediting and streaks. The pedometer itself keeps about seven.
     static let creditedDayLimit = 14
 
     /// Credits new steps and unlocks every achievement the current data satisfies.
@@ -52,21 +56,20 @@ enum AchievementEngine {
     ) -> [AchievementID] {
         credit(record: &record, today: today, todaySteps: todaySteps, week: week, calendar: calendar)
 
-        var days = Dictionary(uniqueKeysWithValues: week.map { (calendar.startOfDay(for: $0.date), $0.steps) })
-        let startOfToday = calendar.startOfDay(for: today)
-        days[startOfToday] = max(days[startOfToday] ?? 0, todaySteps)
-        let observed = days.values
-        let bestDay = observed.max() ?? 0
+        let lastSevenDays = (0..<7).compactMap { offset in
+            calendar.date(byAdding: .day, value: -offset, to: today)
+        }.map { record.steps(on: $0, calendar: calendar) }
+        let bestDay = lastSevenDays.max() ?? 0
 
         var satisfied: Set<AchievementID> = []
         if bestDay >= 1 { satisfied.insert(.firstSteps) }
         if bestDay >= 5_000 { satisfied.insert(.fiveThousand) }
         if bestDay >= 10_000 { satisfied.insert(.tenThousand) }
         if bestDay >= 20_000 { satisfied.insert(.twentyThousand) }
-        if observed.reduce(0, +) >= 50_000 { satisfied.insert(.fiftyKWeek) }
+        if lastSevenDays.reduce(0, +) >= 50_000 { satisfied.insert(.fiftyKWeek) }
         if record.totalSteps >= 100_000 { satisfied.insert(.hundredKTotal) }
 
-        let streak = currentStreak(days: days, today: startOfToday, goal: goal, calendar: calendar)
+        let streak = currentStreak(record: record, today: today, goal: goal, calendar: calendar)
         if streak >= 3 { satisfied.insert(.streak3) }
         if streak >= 7 { satisfied.insert(.streak7) }
 
@@ -78,15 +81,15 @@ enum AchievementEngine {
     }
 
     /// Consecutive days at goal. A today still in progress does not break the streak.
-    static func currentStreak(days: [Date: Int], today: Date, goal: Int, calendar: Calendar) -> Int {
+    static func currentStreak(record: AchievementRecord, today: Date, goal: Int, calendar: Calendar) -> Int {
         guard goal > 0 else { return 0 }
         var streak = 0
         var day = today
-        if (days[day] ?? 0) < goal {
+        if record.steps(on: day, calendar: calendar) < goal {
             guard let yesterday = calendar.date(byAdding: .day, value: -1, to: day) else { return 0 }
             day = yesterday
         }
-        while (days[day] ?? 0) >= goal {
+        while record.steps(on: day, calendar: calendar) >= goal {
             streak += 1
             guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
             day = previous
