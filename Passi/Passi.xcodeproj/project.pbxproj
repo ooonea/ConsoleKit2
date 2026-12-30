@@ -143,11 +143,6 @@
 				TargetAttributes = {
 					A11PASS1000000000000001 = {
 						CreatedOnToolsVersion = 16.0;
-						SystemCapabilities = {
-							com.apple.HealthKit = {
-								enabled = 1;
-							};
-						};
 					};
 					A11PASS1000000000000002 = {
 						CreatedOnToolsVersion = 16.0;
@@ -279,7 +274,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Passi;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Passi legge da Salute i passi, la distanza e i piani, così il totale di oggi resta giusto anche con Apple Watch.";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Passi usa il movimento per contare i passi, la distanza e i piani.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -316,7 +310,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Passi;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Passi legge da Salute i passi, la distanza e i piani, così il totale di oggi resta giusto anche con Apple Watch.";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Passi usa il movimento per contare i passi, la distanza e i piani.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

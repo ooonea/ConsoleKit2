@@ -1,6 +1,5 @@
 import CoreMotion
 import Foundation
-import HealthKit
 import UIKit
 
 enum AccessState: Equatable {
@@ -21,11 +20,9 @@ final class StepStore: ObservableObject {
     @Published private(set) var goal: Int
     @Published var celebrateGoal = false
 
-    private let healthStore = HKHealthStore()
     private let pedometer = CMPedometer()
     private let defaults: UserDefaults
     private let calendar: Calendar
-    private var observerQuery: HKObserverQuery?
     private var refreshTask: Task<Void, Never>?
     private var dayChangeObserver: NSObjectProtocol?
     private var usingDemo = false
@@ -57,10 +54,6 @@ final class StepStore: ObservableObject {
 
     func requestAccess() async {
         defaults.set(true, forKey: requestedKey)
-        if HKHealthStore.isHealthDataAvailable() {
-            let readTypes = Self.healthReadTypes
-            try? await healthStore.requestAuthorization(toShare: [], read: readTypes)
-        }
         await primePedometerPermission()
         await refreshAuthorizationAndData()
     }
@@ -85,25 +78,23 @@ final class StepStore: ObservableObject {
     }
 
     private func refreshAuthorizationAndData() async {
-        let healthAvailable = HKHealthStore.isHealthDataAvailable()
-        let motionAvailable = CMPedometer.isStepCountingAvailable()
-
-        if !healthAvailable && !motionAvailable {
+        guard CMPedometer.isStepCountingAvailable() else {
             access = .unavailable
-            return
-        }
-
-        let motionStatus = CMPedometer.authorizationStatus()
-        let motionDenied = motionAvailable && (motionStatus == .denied || motionStatus == .restricted)
-
-        // HealthKit does not reveal a read denial, so a usable Health store still counts as access.
-        if motionDenied && !healthAvailable {
-            access = .denied
             stopLiveUpdates()
             return
         }
 
-        if motionAvailable && motionStatus == .notDetermined && !defaults.bool(forKey: requestedKey) {
+        switch CMPedometer.authorizationStatus() {
+        case .notDetermined:
+            access = .needsPermission
+            return
+        case .denied, .restricted:
+            access = .denied
+            stopLiveUpdates()
+            return
+        case .authorized:
+            break
+        @unknown default:
             access = .needsPermission
             return
         }
@@ -115,36 +106,11 @@ final class StepStore: ObservableObject {
 
     private func loadTodayAndWeek() async {
         let start = calendar.startOfDay(for: Date())
-        async let healthSteps = queryHealthSum(.stepCount, unit: .count(), from: start, to: Date())
-        async let healthDistance = queryHealthSum(.distanceWalkingRunning, unit: .meter(), from: start, to: Date())
-        async let healthFloors = queryHealthSum(.flightsClimbed, unit: .count(), from: start, to: Date())
-        async let motion = queryPedometer(from: start, to: Date())
-        async let weekDays = loadWeek()
-
-        let pedometerSample = await motion
-        let healthStepValue = await healthSteps
-        let healthDistanceValue = await healthDistance
-        let healthFloorValue = await healthFloors
-        let mergedSteps = max(Int((healthStepValue ?? 0).rounded()), pedometerSample?.steps ?? 0)
-
-        steps = mergedSteps
-        if let motionDistance = pedometerSample?.distance, motionDistance > 0 {
-            distanceMeters = motionDistance
-        } else if let healthDistanceValue, healthDistanceValue > 0 {
-            distanceMeters = healthDistanceValue
-        } else {
-            distanceMeters = pedometerSample?.distance ?? healthDistanceValue
-        }
-
-        if let motionFloors = pedometerSample?.floors {
-            floors = motionFloors
-        } else if let healthFloorValue {
-            floors = Int(healthFloorValue.rounded())
-        } else {
-            floors = nil
-        }
-
-        week = await weekDays
+        let sample = await queryPedometer(from: start, to: Date())
+        steps = sample?.steps ?? 0
+        distanceMeters = sample?.distance
+        floors = sample?.floors
+        week = await loadWeek()
         evaluateCelebration()
     }
 
@@ -155,16 +121,17 @@ final class StepStore: ObservableObject {
             guard let day = calendar.date(byAdding: .day, value: -offset, to: today),
                   let next = calendar.date(byAdding: .day, value: 1, to: day) else { continue }
             let end = min(next, Date())
-            let healthValue = Int(((await queryHealthSum(.stepCount, unit: .count(), from: day, to: end)) ?? 0).rounded())
             let motionValue = (await queryPedometer(from: day, to: end))?.steps ?? 0
-            days.append(DaySteps(date: day, steps: max(healthValue, motionValue)))
+            days.append(DaySteps(date: day, steps: motionValue))
+        }
+        if let last = days.indices.last, calendar.isDateInToday(days[last].date) {
+            days[last] = DaySteps(date: days[last].date, steps: max(days[last].steps, steps))
         }
         return days
     }
 
     private func startLiveUpdates() {
         startPedometerUpdates()
-        startHealthObserver()
         refreshTask?.cancel()
         refreshTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -176,10 +143,6 @@ final class StepStore: ObservableObject {
 
     private func stopLiveUpdates() {
         pedometer.stopUpdates()
-        if let observerQuery {
-            healthStore.stop(observerQuery)
-            self.observerQuery = nil
-        }
         refreshTask?.cancel()
         refreshTask = nil
     }
@@ -199,33 +162,17 @@ final class StepStore: ObservableObject {
 
     private func applyLivePedometer(_ sample: PedometerSample) {
         guard access == .ready else { return }
-        steps = max(steps, sample.steps)
-        if let distance = sample.distance, distance > 0 {
+        steps = sample.steps
+        if let distance = sample.distance {
             distanceMeters = distance
         }
         if let floors = sample.floors {
             self.floors = floors
         }
         if let index = week.indices.last, calendar.isDateInToday(week[index].date) {
-            week[index] = DaySteps(date: week[index].date, steps: max(week[index].steps, sample.steps))
+            week[index] = DaySteps(date: week[index].date, steps: sample.steps)
         }
         evaluateCelebration()
-    }
-
-    private func startHealthObserver() {
-        guard HKHealthStore.isHealthDataAvailable() else { return }
-        if let observerQuery {
-            healthStore.stop(observerQuery)
-        }
-        let type = HKQuantityType(.stepCount)
-        let query = HKObserverQuery(sampleType: type, predicate: nil) { [weak self] _, completion, _ in
-            Task { @MainActor in
-                await self?.loadTodayAndWeek()
-                completion()
-            }
-        }
-        observerQuery = query
-        healthStore.execute(query)
     }
 
     private func primePedometerPermission() async {
@@ -243,19 +190,6 @@ final class StepStore: ObservableObject {
                     continuation.resume(returning: nil)
                 }
             }
-        }
-    }
-
-    private func queryHealthSum(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, from start: Date, to end: Date) async -> Double? {
-        guard HKHealthStore.isHealthDataAvailable() else { return nil }
-        let type = HKQuantityType(identifier)
-        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
-        return await withCheckedContinuation { continuation in
-            let query = HKStatisticsQuery(quantityType: type, quantitySamplePredicate: predicate, options: .cumulativeSum) { _, statistics, _ in
-                let value = statistics?.sumQuantity()?.doubleValue(for: unit)
-                continuation.resume(returning: value)
-            }
-            healthStore.execute(query)
         }
     }
 
@@ -281,14 +215,6 @@ final class StepStore: ObservableObject {
                 await self?.loadTodayAndWeek()
             }
         }
-    }
-
-    private static var healthReadTypes: Set<HKObjectType> {
-        [
-            HKQuantityType(.stepCount),
-            HKQuantityType(.distanceWalkingRunning),
-            HKQuantityType(.flightsClimbed),
-        ]
     }
 
     private static func emptyWeek(calendar: Calendar) -> [DaySteps] {

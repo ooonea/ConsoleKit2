@@ -24,16 +24,16 @@ enum Copy {
     static var allowTitle: String { text("I tuoi passi,\nin un colpo d’occhio.", "Your steps,\nat a glance.") }
     static var allowBody: String {
         text(
-            "Passi legge il movimento dell’iPhone e, se vuoi, i dati di Salute. Così il totale resta giusto anche con l’Apple Watch.",
-            "Passi reads iPhone motion and, if you allow it, Health data, so the total stays right even with Apple Watch."
+            "Passi usa il sensore di movimento dell’iPhone per contare i passi di oggi. I dati restano sul telefono.",
+            "Passi uses the iPhone motion sensor to count today’s steps. The data stays on the phone."
         )
     }
     static var allowAction: String { text("Consenti accesso", "Allow access") }
     static var deniedTitle: String { text("Accesso spento", "Access is off") }
     static var deniedBody: String {
         text(
-            "Senza Movimento o Salute non posso contare i passi. Puoi riattivarli da Impostazioni.",
-            "Without Motion or Health I cannot count steps. You can turn them back on in Settings."
+            "Senza accesso a Movimento non posso contare i passi. Puoi riattivarlo da Impostazioni.",
+            "Without Motion access I cannot count steps. You can turn it back on in Settings."
         )
     }
     static var openSettings: String { text("Apri Impostazioni", "Open Settings") }

@@ -8,3 +8,4 @@ DerivedData/
 *.dSYM
 .build/
 .swiftpm/
+build/

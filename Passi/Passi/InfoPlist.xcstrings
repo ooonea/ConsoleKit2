@@ -1,23 +1,6 @@
 {
   "sourceLanguage" : "it",
   "strings" : {
-    "NSHealthShareUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passi reads steps, walking distance, and floors from Health so today’s total stays accurate, including Apple Watch."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passi legge da Salute i passi, la distanza e i piani, così il totale di oggi resta giusto anche con Apple Watch."
-          }
-        }
-      }
-    },
     "NSMotionUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
