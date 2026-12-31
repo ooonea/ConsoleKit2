@@ -69,14 +69,32 @@ final class AchievementTests: XCTestCase {
         XCTAssertEqual(record.creditedByDay.count, AchievementEngine.creditedDayLimit)
     }
 
-    func testInterpolatedTextIsTranslated() throws {
-        let expected = ["it": "di 10", "en": "of 10", "es": "de 10", "fr": "sur 10", "de": "von 10", "pt": "de 10"]
-        for (language, text) in expected {
-            let path = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"), language)
-            let bundle = try XCTUnwrap(Bundle(path: path))
-            let format = bundle.localizedString(forKey: "ofGoal", value: "missing", table: nil)
-            XCTAssertEqual(String(format: format, "10"), text)
+    func testEveryTranslationKeepsItsPlaceholders() throws {
+        let pattern = try NSRegularExpression(pattern: "%(?:\\d+\\$)?(?:@|lld)")
+        func placeholders(_ text: String) -> [String] {
+            pattern.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { Range($0.range, in: text).map { String(text[$0]) } }.sorted()
         }
+        for language in Bundle.main.localizations where language != "Base" {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"), language)
+            // Xcode also creates an empty pt.lproj next to pt-BR.lproj; with no strings, iOS falls back.
+            guard FileManager.default.fileExists(atPath: path + "/Localizable.strings") else { continue }
+            let bundle = try XCTUnwrap(Bundle(path: path))
+            for key in ["ofGoal", "remaining", "stepsAccessibility", "unlockedCount"] {
+                let english = Bundle.main.localizedString(forKey: key, value: nil, table: nil)
+                let translated = bundle.localizedString(forKey: key, value: "missing", table: nil)
+                XCTAssertNotEqual(translated, "missing", "\(language) \(key)")
+                XCTAssertEqual(placeholders(translated), placeholders(english), "\(language) \(key)")
+            }
+        }
+    }
+
+    func testWidgetSnapshotShowsZeroAfterMidnight() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Rome")!
+        let evening = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 23))!
+        let snapshot = WidgetSnapshot(day: calendar.startOfDay(for: evening), steps: 4_200, goal: 10_000, updated: evening)
+        XCTAssertEqual(snapshot.steps(at: evening, calendar: calendar), 4_200)
+        XCTAssertEqual(snapshot.steps(at: evening.addingTimeInterval(3_600), calendar: calendar), 0)
     }
 
     func testUnlockedAchievementsStayUnlocked() {

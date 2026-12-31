@@ -1,19 +1,25 @@
 {
-  "sourceLanguage": "it",
+  "sourceLanguage": "en",
   "strings": {
     "steps": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "passi"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "steps"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritte"
           }
         },
         "es": {
@@ -28,16 +34,64 @@
             "value": "pas"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schritte"
+            "value": "कदम"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "passi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "걸음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stappen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kroki"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "passos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "шаги"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adım"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步"
           }
         }
       }
@@ -45,16 +99,22 @@
     "stepsToday": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "passi oggi"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "steps today"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوة اليوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritte heute"
           }
         },
         "es": {
@@ -69,16 +129,64 @@
             "value": "pas aujourd’hui"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schritte heute"
+            "value": "आज के कदम"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "passi oggi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の歩数"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘의 걸음 수"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stappen vandaag"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kroków dzisiaj"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "passos hoje"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "шагов сегодня"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bugünkü adım"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日步数"
           }
         }
       }
@@ -86,16 +194,22 @@
     "ofGoal": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "di %@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "of %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "von %@"
           }
         },
         "es": {
@@ -110,16 +224,64 @@
             "value": "sur %@"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "von %@"
+            "value": "लक्ष्य %@"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "di %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "van %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "z %@"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "de %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "из %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hedef %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标 %@"
           }
         }
       }
@@ -127,16 +289,22 @@
     "distance": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "distanza"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "distance"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المسافة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strecke"
           }
         },
         "es": {
@@ -151,16 +319,64 @@
             "value": "distance"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Distanz"
+            "value": "दूरी"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "distanza"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距離"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거리"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "afstand"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dystans"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "distância"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "расстояние"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mesafe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离"
           }
         }
       }
@@ -168,16 +384,22 @@
     "floors": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "piani"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "floors"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطوابق"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockwerke"
           }
         },
         "es": {
@@ -192,16 +414,64 @@
             "value": "étages"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Etagen"
+            "value": "मंज़िलें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "piani"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "階"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "층"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verdiepingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "piętra"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "andares"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "этажи"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "楼层"
           }
         }
       }
@@ -209,16 +479,22 @@
     "week": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "settimana"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "week"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسبوع"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woche"
           }
         },
         "es": {
@@ -233,16 +509,64 @@
             "value": "semaine"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Woche"
+            "value": "सप्ताह"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "settimana"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今週"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 주"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "week"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tydzień"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "semana"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "неделя"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hafta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本周"
           }
         }
       }
@@ -250,16 +574,22 @@
     "goalTitle": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obiettivo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Goal"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel"
           }
         },
         "es": {
@@ -274,16 +604,64 @@
             "value": "Objectif"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ziel"
+            "value": "लक्ष्य"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiettivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cel"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Meta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цель"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标"
           }
         }
       }
@@ -291,16 +669,22 @@
     "goalHint": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tocca per cambiare"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tap to change"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط للتغيير"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen zum Ändern"
           }
         },
         "es": {
@@ -315,16 +699,64 @@
             "value": "Touchez pour modifier"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tippen zum Ändern"
+            "value": "बदलने के लिए टैप करें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca per cambiare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップして変更"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭하여 변경"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik om te wijzigen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuknij, aby zmienić"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Toque para alterar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите, чтобы изменить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştirmek için dokunun"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点以更改"
           }
         }
       }
@@ -332,16 +764,22 @@
     "save": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salva"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
           }
         },
         "es": {
@@ -356,16 +794,64 @@
             "value": "Enregistrer"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sichern"
+            "value": "सहेजें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zachowaj"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Salvar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
           }
         }
       }
@@ -373,16 +859,22 @@
     "cancel": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annulla"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
           }
         },
         "es": {
@@ -397,16 +889,64 @@
             "value": "Annuler"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abbrechen"
+            "value": "रद्द करें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
@@ -414,16 +954,22 @@
     "done": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fine"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
           }
         },
         "es": {
@@ -438,16 +984,64 @@
             "value": "Terminé"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fertig"
+            "value": "पूर्ण"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gereed"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Concluído"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         }
       }
@@ -455,16 +1049,22 @@
     "allowTitle": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I tuoi passi,\nin un colpo d’occhio."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your steps,\nat a glance."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطواتك\nفي لمحة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Schritte,\nauf einen Blick."
           }
         },
         "es": {
@@ -479,16 +1079,64 @@
             "value": "Vos pas,\nd’un coup d’œil."
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Schritte,\nauf einen Blick."
+            "value": "आपके कदम,\nएक नज़र में."
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi passi,\nin un colpo d’occhio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の歩数を、\nひと目で。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘의 걸음을\n한눈에."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je stappen,\nin één oogopslag."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje kroki\nw jednym miejscu."
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Seus passos,\nnum relance."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваши шаги\nкак на ладони."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adımların\nbir bakışta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日步数，\n一目了然。"
           }
         }
       }
@@ -496,40 +1144,94 @@
     "allowBody": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passi usa il sensore di movimento dell’iPhone per contare i passi di oggi. I dati restano sul telefono."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passi uses the iPhone motion sensor to count today’s steps. The data stays on the phone."
+            "value": "Stride counts your steps with the iPhone motion sensor and, if you allow it, with Health, so steps from Apple Watch count too. Your data stays on your devices."
           }
         },
-        "es": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passi usa el sensor de movimiento del iPhone para contar los pasos de hoy. Los datos se quedan en el teléfono."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passi utilise le capteur de mouvement de l’iPhone pour compter les pas du jour. Les données restent sur le téléphone."
+            "value": "يحسب Stride خطواتك باستخدام مستشعر الحركة في iPhone، ومن تطبيق صحتي إذا سمحت بذلك، حتى تُحتسب أيضًا خطوات Apple Watch. تبقى بياناتك على أجهزتك."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passi nutzt den Bewegungssensor des iPhone, um die heutigen Schritte zu zählen. Die Daten bleiben auf dem Telefon."
+            "value": "Stride zählt deine Schritte mit dem Bewegungssensor des iPhone und, wenn du es erlaubst, mit Health, damit auch Schritte der Apple Watch zählen. Deine Daten bleiben auf deinen Geräten."
           }
         },
-        "pt": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Passi usa o sensor de movimento do iPhone para contar os passos de hoje. Os dados ficam no telefone."
+            "value": "Stride cuenta tus pasos con el sensor de movimiento del iPhone y, si lo permites, con Salud, para que también cuenten los pasos del Apple Watch. Tus datos se quedan en tus dispositivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride compte vos pas avec le capteur de mouvement de l’iPhone et, si vous l’autorisez, avec Santé, pour compter aussi les pas de l’Apple Watch. Vos données restent sur vos appareils."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride आपके iPhone के मोशन सेंसर से कदम गिनता है और, यदि आप अनुमति दें, तो Health से भी, ताकि Apple Watch से गिने गए कदम भी जुड़ें। आपका डेटा आपके डिवाइस पर ही रहता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride conta i passi con il sensore di movimento dell’iPhone e, se lo consenti, con Salute, così contano anche i passi di Apple Watch. I tuoi dati restano sui tuoi dispositivi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "StrideはiPhoneのモーションセンサーで歩数を数え、許可した場合はヘルスケアからも読み込むので、Apple Watchの歩数も数えられます。データはお使いのデバイスにのみ保存されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride는 iPhone의 동작 센서로 걸음 수를 세고, 허용하면 건강 앱에서도 읽어 와 Apple Watch로 기록한 걸음도 함께 셉니다. 데이터는 사용자의 기기에만 남습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride telt je stappen met de bewegingssensor van de iPhone en, als je dat toestaat, met Gezondheid, zodat ook stappen van de Apple Watch meetellen. Je gegevens blijven op je apparaten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride liczy kroki za pomocą czujnika ruchu iPhone’a, a jeśli na to pozwolisz, także z aplikacji Zdrowie, więc liczą się również kroki z Apple Watch. Twoje dane zostają na Twoich urządzeniach."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Stride conta seus passos com o sensor de movimento do iPhone e, se você permitir, com o app Saúde, para que os passos do Apple Watch também contem. Seus dados ficam nos seus dispositivos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride считает шаги с помощью датчика движения iPhone, а если вы разрешите, то и из приложения «Здоровье», чтобы учитывались и шаги с Apple Watch. Ваши данные остаются на ваших устройствах."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride adımlarını iPhone’un hareket algılayıcısıyla sayar ve izin verirsen Sağlık’tan da okur; böylece Apple Watch ile kaydedilen adımlar da sayılır. Verilerin cihazlarında kalır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride 使用 iPhone 的运动传感器计步；如果你允许，还会从“健康”读取数据，这样 Apple Watch 记录的步数也会计入。你的数据只保留在你的设备上。"
           }
         }
       }
@@ -537,16 +1239,22 @@
     "allowAction": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consenti accesso"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Allow access"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح بالوصول"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff erlauben"
           }
         },
         "es": {
@@ -561,16 +1269,64 @@
             "value": "Autoriser l’accès"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zugriff erlauben"
+            "value": "अनुमति दें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti accesso"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセスを許可"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "접근 허용"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sta toegang toe"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwól na dostęp"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Permitir acesso"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить доступ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişime izin ver"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许访问"
           }
         }
       }
@@ -578,16 +1334,22 @@
     "deniedTitle": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accesso spento"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Access is off"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصول متوقف"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff deaktiviert"
           }
         },
         "es": {
@@ -602,16 +1364,64 @@
             "value": "Accès désactivé"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zugriff deaktiviert"
+            "value": "अनुमति बंद है"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesso spento"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセスがオフです"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "접근이 꺼져 있음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toegang staat uit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostęp wyłączony"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Acesso desativado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ отключён"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim kapalı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "访问已关闭"
           }
         }
       }
@@ -619,40 +1429,94 @@
     "deniedBody": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Senza accesso a Movimento non posso contare i passi. Puoi riattivarlo da Impostazioni."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Without Motion access I cannot count steps. You can turn it back on in Settings."
+            "value": "Without access to Motion or Health, Stride cannot count your steps. You can turn access back on in Settings."
           }
         },
-        "es": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin acceso a Movimiento no puedo contar los pasos. Puedes activarlo en Ajustes."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sans accès à Mouvement, je ne peux pas compter les pas. Vous pouvez le réactiver dans Réglages."
+            "value": "من دون إذن الوصول إلى الحركة أو صحتي، لا يستطيع Stride حساب خطواتك. يمكنك إعادة تفعيل الوصول من الإعدادات."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohne Zugriff auf Bewegung kann ich keine Schritte zählen. Du kannst ihn in den Einstellungen wieder aktivieren."
+            "value": "Ohne Zugriff auf Bewegung oder Health kann Stride deine Schritte nicht zählen. Du kannst den Zugriff in den Einstellungen wieder aktivieren."
           }
         },
-        "pt": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem acesso a Movimento não consigo contar os passos. Você pode reativá-lo nos Ajustes."
+            "value": "Sin acceso a Movimiento o Salud, Stride no puede contar tus pasos. Puedes volver a activarlo en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans accès à Mouvement ou à Santé, Stride ne peut pas compter vos pas. Vous pouvez réactiver l’accès dans Réglages."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोशन या Health की अनुमति के बिना Stride आपके कदम नहीं गिन सकता। आप सेटिंग्स में अनुमति फिर से चालू कर सकते हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza accesso a Movimento o Salute, Stride non può contare i passi. Puoi riattivare l’accesso da Impostazioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モーションまたはヘルスケアへのアクセスがないと、Strideは歩数を数えられません。設定でアクセスを再度オンにできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 또는 건강 접근 권한이 없으면 Stride가 걸음 수를 셀 수 없습니다. 설정에서 다시 켤 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonder toegang tot Beweging of Gezondheid kan Stride je stappen niet tellen. Je kunt de toegang weer inschakelen in Instellingen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez dostępu do Ruchu lub Zdrowia Stride nie może liczyć kroków. Dostęp możesz ponownie włączyć w Ustawieniach."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem acesso a Movimento ou Saúde, o Stride não consegue contar seus passos. Você pode reativar o acesso nos Ajustes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без доступа к данным движения или приложения «Здоровье» Stride не может считать шаги. Доступ можно снова включить в Настройках."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket veya Sağlık erişimi olmadan Stride adımlarını sayamaz. Erişimi Ayarlar’dan yeniden açabilirsin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有“运动”或“健康”的访问权限，Stride 无法计步。你可以在“设置”中重新开启。"
           }
         }
       }
@@ -660,16 +1524,22 @@
     "openSettings": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri Impostazioni"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open Settings"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الإعدادات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen öffnen"
           }
         },
         "es": {
@@ -684,16 +1554,64 @@
             "value": "Ouvrir Réglages"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einstellungen öffnen"
+            "value": "सेटिंग्स खोलें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Impostazioni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 열기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Instellingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz Ustawienia"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Abrir Ajustes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть Настройки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarları Aç"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
           }
         }
       }
@@ -701,16 +1619,22 @@
     "unavailableTitle": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sensore non disponibile"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sensor unavailable"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستشعر غير متاح"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor nicht verfügbar"
           }
         },
         "es": {
@@ -725,16 +1649,64 @@
             "value": "Capteur indisponible"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sensor nicht verfügbar"
+            "value": "सेंसर उपलब्ध नहीं"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensore non disponibile"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "センサーを使用できません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "센서를 사용할 수 없음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor niet beschikbaar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czujnik niedostępny"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Sensor indisponível"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Датчик недоступен"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algılayıcı kullanılamıyor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "传感器不可用"
           }
         }
       }
@@ -742,40 +1714,94 @@
     "unavailableBody": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questo dispositivo non fornisce i passi. Apri Passi su un iPhone."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This device does not provide step data. Open Passi on an iPhone."
+            "value": "This device does not provide step data. Open Stride on an iPhone."
           }
         },
-        "es": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este dispositivo no proporciona los pasos. Abre Passi en un iPhone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cet appareil ne fournit pas les pas. Ouvrez Passi sur un iPhone."
+            "value": "لا يوفر هذا الجهاز بيانات الخطوات. افتح Stride على iPhone."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses Gerät liefert keine Schrittdaten. Öffne Passi auf einem iPhone."
+            "value": "Dieses Gerät liefert keine Schrittdaten. Öffne Stride auf einem iPhone."
           }
         },
-        "pt": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este dispositivo não fornece os passos. Abra o Passi em um iPhone."
+            "value": "Este dispositivo no proporciona datos de pasos. Abre Stride en un iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet appareil ne fournit pas de données de pas. Ouvrez Stride sur un iPhone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह डिवाइस कदमों का डेटा नहीं देता। iPhone पर Stride खोलें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo dispositivo non fornisce i passi. Apri Stride su un iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスでは歩数データを取得できません。iPhoneでStrideを開いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기는 걸음 수 데이터를 제공하지 않습니다. iPhone에서 Stride를 여세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit apparaat levert geen stapgegevens. Open Stride op een iPhone."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To urządzenie nie udostępnia danych o krokach. Otwórz Stride na iPhonie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este dispositivo não fornece dados de passos. Abra o Stride em um iPhone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это устройство не предоставляет данные о шагах. Откройте Stride на iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihaz adım verisi sağlamıyor. Stride’ı bir iPhone’da aç."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备无法提供步数数据。请在 iPhone 上打开 Stride。"
           }
         }
       }
@@ -783,16 +1809,22 @@
     "retry": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riprova"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاول مرة أخرى"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
           }
         },
         "es": {
@@ -807,16 +1839,64 @@
             "value": "Réessayer"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erneut versuchen"
+            "value": "फिर कोशिश करें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probeer opnieuw"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spróbuj ponownie"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Tentar de novo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
           }
         }
       }
@@ -824,16 +1904,22 @@
     "goalReached": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obiettivo raggiunto"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Goal reached"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم بلوغ الهدف"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel erreicht"
           }
         },
         "es": {
@@ -848,16 +1934,64 @@
             "value": "Objectif atteint"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ziel erreicht"
+            "value": "लक्ष्य पूरा हुआ"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiettivo raggiunto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標達成"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 달성"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doel bereikt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cel osiągnięty"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Meta alcançada"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цель достигнута"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefe ulaşıldı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标已达成"
           }
         }
       }
@@ -865,16 +1999,22 @@
     "remaining": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "mancano %@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ to go"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتبقى %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch %@"
           }
         },
         "es": {
@@ -889,16 +2029,64 @@
             "value": "encore %@"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "noch %@"
+            "value": "%@ बाकी"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mancano %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あと%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 남음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nog %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zostało %@"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "faltam %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "осталось %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kaldı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还差 %@"
           }
         }
       }
@@ -906,16 +2094,22 @@
     "stepsAccessibility": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ passi oggi, obiettivo %2$@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ steps today, goal %2$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ خطوة اليوم، الهدف %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ Schritte heute, Ziel %2$@"
           }
         },
         "es": {
@@ -930,16 +2124,64 @@
             "value": "%1$@ pas aujourd’hui, objectif %2$@"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ Schritte heute, Ziel %2$@"
+            "value": "आज %1$@ कदम, लक्ष्य %2$@"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ passi oggi, obiettivo %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の歩数%1$@、目標%2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 %1$@걸음, 목표 %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ stappen vandaag, doel %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kroków dzisiaj, cel %2$@"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ passos hoje, meta %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ шагов сегодня, цель %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün %1$@ adım, hedef %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日 %1$@ 步，目标 %2$@"
           }
         }
       }
@@ -947,16 +2189,22 @@
     "achievements": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riconoscimenti"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Achievements"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنجازات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfolge"
           }
         },
         "es": {
@@ -971,16 +2219,64 @@
             "value": "Récompenses"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erfolge"
+            "value": "उपलब्धियाँ"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riconoscimenti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実績"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업적"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prestaties"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osiągnięcia"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Conquistas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достижения"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarılar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成就"
           }
         }
       }
@@ -988,16 +2284,22 @@
     "unlockedCount": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld di %2$lld sbloccati"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld of %2$lld unlocked"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم فتح %1$lld من %2$lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld freigeschaltet"
           }
         },
         "es": {
@@ -1012,16 +2314,729 @@
             "value": "%1$lld sur %2$lld débloquées"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld von %2$lld freigeschaltet"
+            "value": "%2$lld में से %1$lld खुलीं"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld di %2$lld sbloccati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld個中%1$lld個を達成"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld개 중 %1$lld개 달성"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld van %2$lld behaald"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokowano %1$lld z %2$lld"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld de %2$lld desbloqueadas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыто %1$lld из %2$lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld başarıdan %1$lld tanesi açıldı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁 %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "history": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السجل"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इतिहास"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cronologia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "历史"
+          }
+        }
+      }
+    },
+    "historyLast30": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 30 days"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر 30 يومًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte 30 Tage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 30 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 derniers jours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछले 30 दिन"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimi 30 giorni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去30日間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 30일"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afgelopen 30 dagen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnie 30 dni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 30 dias"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последние 30 дней"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 30 gün"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去 30 天"
+          }
+        }
+      }
+    },
+    "historyTotal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإجمالي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "합계"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totaal"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Razem"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всего"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "总计"
+          }
+        }
+      }
+    },
+    "historyAverage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily average"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعدل اليومي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagesdurchschnitt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media diaria"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne par jour"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दैनिक औसत"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media giornaliera"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1日の平均"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일일 평균"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daggemiddelde"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Średnio dziennie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Média diária"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В среднем за день"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük ortalama"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日均"
+          }
+        }
+      }
+    },
+    "historyBest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best day"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل يوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bester Tag"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejor día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilleur jour"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे अच्छा दिन"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giorno migliore"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高の日"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최고 기록일"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beste dag"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najlepszy dzień"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melhor dia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лучший день"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iyi gün"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最佳一天"
+          }
+        }
+      }
+    },
+    "historyGoalDays": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days at goal"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام بلوغ الهدف"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage mit Ziel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Días con objetivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours objectif atteint"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लक्ष्य वाले दिन"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giorni a obiettivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標達成日数"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 달성일"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dagen met doel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dni z osiągniętym celem"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dias com meta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дней с выполненной целью"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefe ulaşılan gün"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "达标天数"
+          }
+        }
+      }
+    },
+    "historyMotionOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without Health access, history older than 7 days is not available."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من دون إذن الوصول إلى صحتي، لا يتوفر السجل الأقدم من 7 أيام."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Zugriff auf Health ist der Verlauf über 7 Tage hinaus nicht verfügbar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin acceso a Salud, el historial de más de 7 días no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans accès à Santé, l’historique au-delà de 7 jours n’est pas disponible."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health की अनुमति के बिना 7 दिन से पुराना इतिहास उपलब्ध नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza accesso a Salute, la cronologia oltre i 7 giorni non è disponibile."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘルスケアへのアクセスがないと、7日より前の履歴は表示できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건강 접근 권한이 없으면 7일보다 오래된 기록은 볼 수 없습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonder toegang tot Gezondheid is de geschiedenis ouder dan 7 dagen niet beschikbaar."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez dostępu do Zdrowia historia starsza niż 7 dni jest niedostępna."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem acesso ao app Saúde, o histórico além de 7 dias não fica disponível."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без доступа к приложению «Здоровье» история старше 7 дней недоступна."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık erişimi olmadan 7 günden eski geçmiş kullanılamaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有“健康”访问权限时，无法查看 7 天以前的历史。"
           }
         }
       }
@@ -1029,16 +3044,22 @@
     "achievement.firstSteps.title": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Primi passi"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "First steps"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطوات الأولى"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste Schritte"
           }
         },
         "es": {
@@ -1053,16 +3074,64 @@
             "value": "Premiers pas"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erste Schritte"
+            "value": "पहले कदम"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primi passi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の一歩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첫 걸음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerste stappen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwsze kroki"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Primeiros passos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Первые шаги"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk adımlar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一步"
           }
         }
       }
@@ -1070,16 +3139,22 @@
     "achievement.firstSteps.detail": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Registra i primi passi della giornata"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Record the first steps of the day"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل أولى خطوات اليوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfasse die ersten Schritte des Tages"
           }
         },
         "es": {
@@ -1094,16 +3169,64 @@
             "value": "Enregistrez les premiers pas de la journée"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erfasse die ersten Schritte des Tages"
+            "value": "दिन के पहले कदम दर्ज करें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra i primi passi della giornata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その日の最初の歩数を記録する"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그날의 첫 걸음을 기록하기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg de eerste stappen van de dag vast"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz pierwsze kroki dnia"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Registre os primeiros passos do dia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запишите первые шаги дня"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günün ilk adımlarını kaydet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录当天的第一步"
           }
         }
       }
@@ -1111,16 +3234,22 @@
     "achievement.fiveThousand.title": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buon passo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Good pace"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وتيرة جيدة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gutes Tempo"
           }
         },
         "es": {
@@ -1135,16 +3264,64 @@
             "value": "Bon rythme"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gutes Tempo"
+            "value": "अच्छी रफ़्तार"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buon passo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいペース"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "좋은 페이스"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goed tempo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dobre tempo"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Bom ritmo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хороший темп"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İyi tempo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步履轻快"
           }
         }
       }
@@ -1152,16 +3329,22 @@
     "achievement.fiveThousand.detail": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fai 5.000 passi in un giorno"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Walk 5,000 steps in one day"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امشِ 5,000 خطوة في يوم واحد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehe 5.000 Schritte an einem Tag"
           }
         },
         "es": {
@@ -1176,16 +3359,64 @@
             "value": "Faites 5 000 pas en une journée"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gehe 5.000 Schritte an einem Tag"
+            "value": "एक दिन में 5,000 कदम चलें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai 5.000 passi in un giorno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1日に5,000歩歩く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루에 5,000걸음 걷기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet 5.000 stappen op één dag"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź 5000 kroków w jeden dzień"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Dê 5.000 passos em um dia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пройдите 5 000 шагов за день"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir günde 5.000 adım at"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一天走 5,000 步"
           }
         }
       }
@@ -1193,16 +3424,22 @@
     "achievement.tenThousand.title": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diecimila"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Ten thousand"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عشرة آلاف"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zehntausend"
           }
         },
         "es": {
@@ -1217,16 +3454,64 @@
             "value": "Dix mille"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zehntausend"
+            "value": "दस हज़ार"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diecimila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1万歩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만 걸음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienduizend"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziesięć tysięcy"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Dez mil"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Десять тысяч"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On bin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一万步"
           }
         }
       }
@@ -1234,16 +3519,22 @@
     "achievement.tenThousand.detail": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fai 10.000 passi in un giorno"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Walk 10,000 steps in one day"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امشِ 10,000 خطوة في يوم واحد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehe 10.000 Schritte an einem Tag"
           }
         },
         "es": {
@@ -1258,16 +3549,64 @@
             "value": "Faites 10 000 pas en une journée"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gehe 10.000 Schritte an einem Tag"
+            "value": "एक दिन में 10,000 कदम चलें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai 10.000 passi in un giorno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1日に10,000歩歩く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루에 10,000걸음 걷기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet 10.000 stappen op één dag"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź 10 000 kroków w jeden dzień"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Dê 10.000 passos em um dia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пройдите 10 000 шагов за день"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir günde 10.000 adım at"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一天走 10,000 步"
           }
         }
       }
@@ -1275,16 +3614,22 @@
     "achievement.twentyThousand.title": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ventimila"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Twenty thousand"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عشرون ألفًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwanzigtausend"
           }
         },
         "es": {
@@ -1299,16 +3644,64 @@
             "value": "Vingt mille"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zwanzigtausend"
+            "value": "बीस हज़ार"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventimila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2万歩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이만 걸음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twintigduizend"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dwadzieścia tysięcy"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Vinte mil"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Двадцать тысяч"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yirmi bin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两万步"
           }
         }
       }
@@ -1316,16 +3709,22 @@
     "achievement.twentyThousand.detail": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fai 20.000 passi in un giorno"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Walk 20,000 steps in one day"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امشِ 20,000 خطوة في يوم واحد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehe 20.000 Schritte an einem Tag"
           }
         },
         "es": {
@@ -1340,16 +3739,64 @@
             "value": "Faites 20 000 pas en une journée"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gehe 20.000 Schritte an einem Tag"
+            "value": "एक दिन में 20,000 कदम चलें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai 20.000 passi in un giorno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1日に20,000歩歩く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루에 20,000걸음 걷기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet 20.000 stappen op één dag"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź 20 000 kroków w jeden dzień"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Dê 20.000 passos em um dia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пройдите 20 000 шагов за день"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir günde 20.000 adım at"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一天走 20,000 步"
           }
         }
       }
@@ -1357,16 +3804,22 @@
     "achievement.streak3.title": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tre di fila"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Three in a row"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ثلاثة أيام متتالية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drei in Folge"
           }
         },
         "es": {
@@ -1381,16 +3834,64 @@
             "value": "Trois d’affilée"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drei in Folge"
+            "value": "लगातार तीन दिन"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tre di fila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3日連続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3일 연속"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drie op rij"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trzy dni z rzędu"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Três seguidos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Три дня подряд"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üst üste üç gün"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续三天"
           }
         }
       }
@@ -1398,16 +3899,22 @@
     "achievement.streak3.detail": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raggiungi l’obiettivo per 3 giorni di fila"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Reach the goal 3 days in a row"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابلغ الهدف 3 أيام متتالية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreiche das Ziel an 3 Tagen in Folge"
           }
         },
         "es": {
@@ -1422,16 +3929,64 @@
             "value": "Atteignez l’objectif 3 jours d’affilée"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erreiche das Ziel an 3 Tagen in Folge"
+            "value": "लगातार 3 दिन लक्ष्य पूरा करें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raggiungi l’obiettivo per 3 giorni di fila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3日連続で目標を達成する"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3일 연속 목표 달성하기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haal het doel 3 dagen op rij"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osiągnij cel przez 3 dni z rzędu"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Alcance a meta por 3 dias seguidos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполните цель 3 дня подряд"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefe üst üste 3 gün ulaş"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 3 天达成目标"
           }
         }
       }
@@ -1439,16 +3994,22 @@
     "achievement.streak7.title": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settimana piena"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Full week"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسبوع كامل"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volle Woche"
           }
         },
         "es": {
@@ -1463,16 +4024,64 @@
             "value": "Semaine complète"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volle Woche"
+            "value": "पूरा सप्ताह"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settimana piena"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1週間達成"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완벽한 한 주"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volle week"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pełny tydzień"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Semana completa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полная неделя"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam hafta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整一周"
           }
         }
       }
@@ -1480,16 +4089,22 @@
     "achievement.streak7.detail": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raggiungi l’obiettivo per 7 giorni di fila"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Reach the goal 7 days in a row"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابلغ الهدف 7 أيام متتالية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreiche das Ziel an 7 Tagen in Folge"
           }
         },
         "es": {
@@ -1504,16 +4119,64 @@
             "value": "Atteignez l’objectif 7 jours d’affilée"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erreiche das Ziel an 7 Tagen in Folge"
+            "value": "लगातार 7 दिन लक्ष्य पूरा करें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raggiungi l’obiettivo per 7 giorni di fila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7日連続で目標を達成する"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7일 연속 목표 달성하기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haal het doel 7 dagen op rij"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osiągnij cel przez 7 dni z rzędu"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Alcance a meta por 7 dias seguidos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполните цель 7 дней подряд"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefe üst üste 7 gün ulaş"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 7 天达成目标"
           }
         }
       }
@@ -1521,16 +4184,22 @@
     "achievement.fiftyKWeek.title": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cinquantamila"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Fifty thousand"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خمسون ألفًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fünfzigtausend"
           }
         },
         "es": {
@@ -1545,16 +4214,64 @@
             "value": "Cinquante mille"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fünfzigtausend"
+            "value": "पचास हज़ार"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinquantamila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5万歩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오만 걸음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vijftigduizend"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pięćdziesiąt tysięcy"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Cinquenta mil"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пятьдесят тысяч"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elli bin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "五万步"
           }
         }
       }
@@ -1562,16 +4279,22 @@
     "achievement.fiftyKWeek.detail": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fai 50.000 passi in 7 giorni"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Walk 50,000 steps in 7 days"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امشِ 50,000 خطوة في 7 أيام"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehe 50.000 Schritte in 7 Tagen"
           }
         },
         "es": {
@@ -1586,16 +4309,64 @@
             "value": "Faites 50 000 pas en 7 jours"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gehe 50.000 Schritte in 7 Tagen"
+            "value": "7 दिनों में 50,000 कदम चलें"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai 50.000 passi in 7 giorni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7日間で50,000歩歩く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7일 동안 50,000걸음 걷기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet 50.000 stappen in 7 dagen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź 50 000 kroków w 7 dni"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Dê 50.000 passos em 7 dias"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пройдите 50 000 шагов за 7 дней"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 günde 50.000 adım at"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天内走 50,000 步"
           }
         }
       }
@@ -1603,16 +4374,22 @@
     "achievement.hundredKTotal.title": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Centomila"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "One hundred thousand"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مئة ألف"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hunderttausend"
           }
         },
         "es": {
@@ -1627,16 +4404,64 @@
             "value": "Cent mille"
           }
         },
-        "de": {
+        "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hunderttausend"
+            "value": "एक लाख"
           }
         },
-        "pt": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centomila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10万歩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "십만 걸음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Honderdduizend"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sto tysięcy"
+          }
+        },
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Cem mil"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сто тысяч"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüz bin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "十万步"
           }
         }
       }
@@ -1644,40 +4469,94 @@
     "achievement.hundredKTotal.detail": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raggiungi 100.000 passi da quando usi Passi"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reach 100,000 steps since you started using Passi"
+            "value": "Reach 100,000 steps since you started using Stride"
           }
         },
-        "es": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alcanza 100.000 pasos desde que usas Passi"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atteignez 100 000 pas depuis que vous utilisez Passi"
+            "value": "ابلغ 100,000 خطوة منذ أن بدأت استخدام Stride"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erreiche 100.000 Schritte, seit du Passi nutzt"
+            "value": "Erreiche 100.000 Schritte, seit du Stride nutzt"
           }
         },
-        "pt": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alcance 100.000 passos desde que começou a usar o Passi"
+            "value": "Alcanza 100.000 pasos desde que usas Stride"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atteignez 100 000 pas depuis que vous utilisez Stride"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride शुरू करने के बाद से 100,000 कदम पूरे करें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raggiungi 100.000 passi da quando usi Stride"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strideを使い始めてから100,000歩に到達する"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride를 시작한 후 100,000걸음 달성하기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereik 100.000 stappen sinds je Stride gebruikt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdobądź 100 000 kroków od rozpoczęcia korzystania ze Stride"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcance 100.000 passos desde que começou a usar o Stride"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наберите 100 000 шагов с начала использования Stride"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride’ı kullanmaya başladığından beri 100.000 adıma ulaş"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自开始使用 Stride 以来累计达到 100,000 步"
           }
         }
       }

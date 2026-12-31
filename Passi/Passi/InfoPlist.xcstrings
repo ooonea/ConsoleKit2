@@ -1,43 +1,287 @@
 {
-  "sourceLanguage": "it",
+  "sourceLanguage": "en",
   "strings": {
     "NSMotionUsageDescription": {
       "extractionState": "manual",
       "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passi usa il movimento per contare i passi, la distanza e i piani."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passi uses motion data to count your steps, distance, and floors."
+            "value": "Stride uses motion data to count your steps, distance, and floors."
           }
         },
-        "es": {
+        "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passi usa el movimiento para contar los pasos, la distancia y los pisos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passi utilise le mouvement pour compter les pas, la distance et les étages."
+            "value": "يستخدم Stride بيانات الحركة لحساب خطواتك والمسافة والطوابق."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passi nutzt Bewegungsdaten, um Schritte, Distanz und Etagen zu zählen."
+            "value": "Stride nutzt Bewegungsdaten, um deine Schritte, die Strecke und die Stockwerke zu zählen."
           }
         },
-        "pt": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Passi usa o movimento para contar passos, distância e andares."
+            "value": "Stride usa el movimiento para contar tus pasos, la distancia y los pisos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride utilise le mouvement pour compter vos pas, la distance et les étages."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride आपके कदम, दूरी और मंज़िलें गिनने के लिए मोशन डेटा का उपयोग करता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride usa il movimento per contare i passi, la distanza e i piani."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strideは歩数、距離、上った階数を数えるためにモーションデータを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride는 걸음 수, 거리, 오른 층수를 세기 위해 동작 데이터를 사용합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride gebruikt bewegingsgegevens om je stappen, afstand en verdiepingen te tellen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride używa danych ruchu, aby liczyć Twoje kroki, dystans i piętra."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Stride usa o movimento para contar seus passos, a distância e os andares."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride использует данные о движении, чтобы считать ваши шаги, расстояние и этажи."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride adımlarını, mesafeyi ve katları saymak için hareket verilerini kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride 使用运动数据来统计你的步数、距离和楼层。"
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride reads your steps, walking distance, and floors from Health, including steps recorded by Apple Watch."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرأ Stride من تطبيق صحتي خطواتك ومسافة المشي والطوابق، بما في ذلك الخطوات التي سجلتها Apple Watch."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride liest deine Schritte, die Gehstrecke und die Stockwerke aus Health, einschließlich der von der Apple Watch erfassten Schritte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride lee de Salud tus pasos, la distancia caminada y los pisos, incluidos los pasos registrados por el Apple Watch."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride lit dans Santé vos pas, la distance parcourue et les étages, y compris les pas enregistrés par l’Apple Watch."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride Health से आपके कदम, चलने की दूरी और मंज़िलें पढ़ता है, जिनमें Apple Watch से दर्ज कदम भी शामिल हैं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride legge da Salute i passi, la distanza percorsa e i piani, compresi i passi registrati da Apple Watch."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strideはヘルスケアから歩数、歩行距離、上った階数を読み込みます。Apple Watchで記録された歩数も含まれます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride는 건강 앱에서 걸음 수, 걷기 거리, 오른 층수를 읽습니다. Apple Watch로 기록한 걸음도 포함됩니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride leest je stappen, loopafstand en verdiepingen uit Gezondheid, inclusief stappen die de Apple Watch heeft vastgelegd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride odczytuje z aplikacji Zdrowie Twoje kroki, dystans marszu i piętra, w tym kroki zapisane przez Apple Watch."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Stride lê do app Saúde seus passos, a distância caminhada e os andares, incluindo os passos registrados pelo Apple Watch."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride читает из приложения «Здоровье» ваши шаги, дистанцию ходьбы и этажи, включая шаги, записанные Apple Watch."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride; adımlarını, yürüme mesafeni ve katları Sağlık’tan okur; Apple Watch’un kaydettiği adımlar da buna dahildir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride 从“健康”读取你的步数、步行距离和楼层，包括 Apple Watch 记录的步数。"
+          }
+        }
+      }
+    },
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stride"
           }
         }
       }

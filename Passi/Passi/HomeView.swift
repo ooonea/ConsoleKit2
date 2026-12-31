@@ -5,6 +5,7 @@ struct HomeView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showGoal = false
     @State private var showAchievements = false
+    @State private var showHistory = false
 
     private var progress: Double {
         Formatting.progress(steps: store.steps, goal: store.goal)
@@ -25,6 +26,9 @@ struct HomeView: View {
                         metrics
                         weekStrip
                             .padding(.top, 22)
+                            .onTapGesture { showHistory = true }
+                        historyButton
+                            .padding(.top, 12)
                         achievementsButton
                             .padding(.top, 18)
                     }
@@ -46,6 +50,9 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showAchievements) {
             AchievementsView()
+        }
+        .sheet(isPresented: $showHistory) {
+            HistoryView()
         }
         // One haptic per update: reaching the goal often unlocks an achievement in the same refresh.
         .sensoryFeedback(.success, trigger: store.celebrationCount + store.achievementUnlockCount)
@@ -74,13 +81,36 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
+    private var historyButton: some View {
+        Button {
+            showHistory = true
+        } label: {
+            HStack {
+                Text(Copy.history)
+                    .font(.system(.body, design: .rounded).weight(.medium))
+                    .foregroundStyle(Theme.ink)
+                Spacer()
+                Text(Copy.historyLast30)
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(Theme.muted)
+                Image(systemName: "chevron.right")
+                    .font(.system(.footnote, design: .rounded).weight(.semibold))
+                    .foregroundStyle(Theme.muted)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
     private var unlockedAchievements: Int {
         AchievementID.allCases.filter(store.achievements.isUnlocked).count
     }
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("Passi")
+            Text("Stride")
                 .font(.system(.footnote, design: .rounded).weight(.semibold))
                 .tracking(1.4)
                 .foregroundStyle(Theme.accent)

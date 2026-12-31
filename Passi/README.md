@@ -1,41 +1,20 @@
-# Passi
+# Stride
 
-Contapassi per iPhone. Una schermata, il totale di oggi, la settimana e i riconoscimenti.
+A minimal step counter for iPhone, formerly called Passi. Today’s steps, the goal, the last 7 days, a 30-day history, achievements, and widgets.
 
-L’interfaccia segue la lingua dell’iPhone: italiano, inglese, spagnolo, francese, tedesco e portoghese.
+Stride reads steps from Apple Health when allowed, which includes Apple Watch, and otherwise from the iPhone motion sensor. The interface follows the iPhone language and is translated into every system language iPhone supports.
 
-Passi legge il sensore di movimento dell’iPhone. Non usa Salute e non richiede entitlement speciali, così SideStore può firmarla anche con un Apple ID gratuito.
+## Builds
 
-## Installare con SideStore
+- **App Store:** open `Passi.xcodeproj` in Xcode with a paid team. This build includes HealthKit, App Groups, and the widget. See `AppStore/README.md`.
+- **SideInstaller:** run `./Scripts/build-ipa.sh` on a Mac with Xcode. Free Apple IDs cannot sign HealthKit or App Groups, so this build counts steps with the motion sensor only.
 
-1. Scarica `Passi.ipa` sull’iPhone.
-2. Apri SideStore.
-3. Vai su **My Apps**, tocca **+** e scegli `Passi.ipa`.
-4. Attendi la firma e l’installazione.
-5. Apri Passi e consenti l’accesso a **Movimento e fitness**.
+The bundle identifier stays `app.passi.counter`, so SideInstaller installs Stride as an update of Passi and keeps the saved goal.
 
-Con un Apple ID gratuito l’app scade dopo 7 giorni. SideStore la rinnova da solo se resta attivo.
+## Simulator
 
-L’IPA non è firmata: SideStore la rifirma con il tuo Apple ID. Il bundle identifier è `app.passi.counter`.
-
-## Aprire il progetto
-
-1. Apri `Passi.xcodeproj` con Xcode 16 o successivo.
-2. Esegui su un iPhone. Il simulatore non ha il sensore dei passi.
-3. Al primo avvio consenti Movimento.
-
-Per generare di nuovo l’IPA su un Mac con Xcode:
-
-```bash
-./Scripts/build-ipa.sh
-```
-
-Obiettivo predefinito: 10.000 passi. Tocca l’obiettivo sotto l’anello per cambiarlo.
-
-## Simulatore
-
-Per vedere la schermata piena senza camminare, in Debug aggiungi l’argomento di lancio `-PassiDemo`. Non è presente nelle build di rilascio.
+The simulator has no motion sensor. In Debug, launch with `-PassiDemo` to see the interface with sample data.
 
 ## Privacy
 
-I dati restano sul dispositivo. Passi non ha account, rete né pubblicità.
+Data stays on the device. No account, no network, no ads, no tracking.

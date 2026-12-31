@@ -1,4 +1,7 @@
 #!/bin/bash
+# Builds the SideInstaller IPA. SideInstaller with a free Apple ID cannot sign HealthKit or App Groups,
+# so those entitlements are removed here. In that build Stride counts steps with the motion sensor,
+# and the widget shows the last count saved while the app group was available, or zero.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -32,10 +35,11 @@ fi
 mkdir -p "${PAYLOAD}"
 cp -R "${APP}" "${PAYLOAD}/Passi.app"
 
-# SideStore re-signs the IPA. Keep the bundle unsigned and free of restricted entitlements.
+# SideInstaller re-signs the IPA. Keep the bundle unsigned.
 rm -f "${PAYLOAD}/Passi.app/embedded.mobileprovision"
-if codesign -d --entitlements :- "${PAYLOAD}/Passi.app" 2>/dev/null | grep -q "com.apple.developer.healthkit"; then
-  echo "HealthKit entitlement must not be present in the SideStore build" >&2
+find "${PAYLOAD}/Passi.app" -name embedded.mobileprovision -delete
+if codesign -d --entitlements :- "${PAYLOAD}/Passi.app" 2>/dev/null | grep -Eq "com.apple.developer.healthkit|application-groups"; then
+  echo "The SideInstaller build must not carry HealthKit or App Group entitlements" >&2
   exit 1
 fi
 
@@ -48,4 +52,8 @@ echo "Wrote ${IPA}"
 unzip -l "${IPA}" | head
 file "${PAYLOAD}/Passi.app/Passi"
 plutil -extract CFBundleIdentifier raw "${PAYLOAD}/Passi.app/Info.plist"
+plutil -extract CFBundleDisplayName raw "${PAYLOAD}/Passi.app/Info.plist"
+plutil -extract CFBundleShortVersionString raw "${PAYLOAD}/Passi.app/Info.plist"
 plutil -extract MinimumOSVersion raw "${PAYLOAD}/Passi.app/Info.plist"
+ls "${PAYLOAD}/Passi.app/PlugIns" 2>/dev/null || echo "note: no widget embedded"
+echo "localizations: $(find "${PAYLOAD}/Passi.app" -maxdepth 1 -name '*.lproj' | wc -l | tr -d ' ')"
