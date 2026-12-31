@@ -25,6 +25,7 @@ final class StepStore: ObservableObject {
     @Published private(set) var celebrationCount = 0
     @Published private(set) var achievements: AchievementRecord
     @Published private(set) var achievementUnlockCount = 0
+    @Published private(set) var needsIntro: Bool
 
     private let pedometer = CMPedometer()
     private let health = HealthSteps()
@@ -42,6 +43,7 @@ final class StepStore: ObservableObject {
 
     private let requestedKey = "passi.didRequestAccess"
     private let healthRequestedKey = "stride.didRequestHealth"
+    private let introKey = "stride.didFinishIntro"
 
     init(defaults: UserDefaults = .standard, calendar: Calendar = .autoupdatingCurrent) {
         self.defaults = defaults
@@ -49,6 +51,12 @@ final class StepStore: ObservableObject {
         self.goal = GoalStore.load(defaults: defaults)
         self.week = Self.emptyWeek(calendar: calendar)
         self.achievements = AchievementStore.load(defaults: defaults)
+        #if DEBUG
+        let demo = ProcessInfo.processInfo.arguments.contains("-PassiDemo")
+        #else
+        let demo = false
+        #endif
+        self.needsIntro = !demo && !defaults.bool(forKey: introKey)
     }
 
     func start() {
@@ -98,6 +106,15 @@ final class StepStore: ObservableObject {
         GoalStore.save(goal, defaults: defaults)
         evaluateCelebration()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
+        syncReminder()
+    }
+
+    func finishIntro(goal newGoal: Int) async {
+        updateGoal(newGoal)
+        defaults.set(true, forKey: introKey)
+        needsIntro = false
+        _ = await EveningReminder.requestAuthorization()
+        syncReminder()
     }
 
     func openSettings() {
@@ -186,6 +203,7 @@ final class StepStore: ObservableObject {
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
         evaluateCelebration()
         evaluateAchievements()
+        syncReminder()
     }
 
     /// Daily steps for the last 30 days: the higher of Health and the motion sensor for each day.
@@ -271,6 +289,13 @@ final class StepStore: ObservableObject {
         evaluateCelebration()
         evaluateAchievements()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
+    }
+
+    private func syncReminder() {
+        guard !needsIntro, !usingDemo else { return }
+        let steps = steps
+        let goal = goal
+        Task { await EveningReminder.sync(steps: steps, goal: goal, calendar: calendar) }
     }
 
     private func evaluateAchievements() {

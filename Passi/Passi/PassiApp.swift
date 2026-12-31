@@ -5,6 +5,10 @@ struct PassiApp: App {
     @StateObject private var store = StepStore()
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        EveningReminder.registerBackgroundRefresh()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

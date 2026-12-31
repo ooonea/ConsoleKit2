@@ -1,6 +1,6 @@
 # Stride
 
-A minimal step counter for iPhone, formerly called Passi. Today’s steps, the goal, the last 7 days, a 30-day history, achievements, and widgets.
+A minimal step counter for iPhone, formerly called Passi. A fading intro to choose the goal, today’s steps, the last 7 days, a 30-day history, achievements, widgets, and a local reminder at 18:00 with the steps still missing.
 
 Stride reads steps from Apple Health when allowed, which includes Apple Watch, and otherwise from the iPhone motion sensor. The interface follows the iPhone language and is translated into every system language iPhone supports.
 
@@ -13,7 +13,9 @@ The bundle identifier stays `app.passi.counter`, so SideInstaller installs Strid
 
 ## Simulator
 
-The simulator has no motion sensor. In Debug, launch with `-PassiDemo` to see the interface with sample data.
+The simulator has no motion sensor. In Debug, launch with `-PassiDemo` to see the interface with sample data. The intro is skipped in that demo.
+
+The 18:00 reminder is a local notification. It does not need a paid Apple Developer account, and it works in the SideInstaller build after you allow notifications. The count is updated when Stride is open and, when iOS allows it, by a refresh shortly before 18:00.
 
 ## Privacy
 
