@@ -20,6 +20,12 @@ final class DayDetailTests: XCTestCase {
         XCTAssertFalse(DayDetail.needsReload(day: day, openedAsToday: false, now: afterMidnight, calendar: calendar))
     }
 
+    func testCancelledDayLoadDoesNotReplaceANewerResult() {
+        XCTAssertTrue(DayDetail.shouldApply(started: "2026-12-31-2026-12-31", current: "2026-12-31-2026-12-31", cancelled: false))
+        XCTAssertFalse(DayDetail.shouldApply(started: "2026-12-31-2026-12-31", current: "2026-12-31-2027-01-01", cancelled: false))
+        XCTAssertFalse(DayDetail.shouldApply(started: "2026-12-31-2027-01-01", current: "2026-12-31-2027-01-01", cancelled: true))
+    }
+
     func testWeekDaysStaySeparateFromTheHistoryScreen() {
         let calendar = Calendar(identifier: .gregorian)
         let today = calendar.startOfDay(for: Date())

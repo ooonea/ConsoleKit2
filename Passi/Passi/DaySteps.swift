@@ -21,4 +21,9 @@ struct DayDetail: Equatable {
     static func needsReload(day: Date, openedAsToday: Bool, now: Date, calendar: Calendar = .current) -> Bool {
         openedAsToday && !calendar.isDate(day, inSameDayAs: now)
     }
+
+    /// A cancelled or superseded day load must not replace a newer result.
+    static func shouldApply(started: String, current: String, cancelled: Bool) -> Bool {
+        !cancelled && started == current
+    }
 }

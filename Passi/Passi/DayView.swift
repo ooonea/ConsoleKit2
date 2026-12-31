@@ -79,18 +79,24 @@ struct DayView: View {
             }
         }
         .task(id: reloadID) {
-            let current = Date()
-            now = current
-            if Calendar.current.isDate(day.date, inSameDayAs: current) {
+            let requested = reloadID
+            if isToday {
                 holdLiveValues()
                 return
             }
             let detail = await store.detail(for: day)
+            guard DayDetail.shouldApply(started: requested, current: reloadID, cancelled: Task.isCancelled) else { return }
             loadedSteps = detail.steps
             distanceMeters = detail.distanceMeters
             floors = detail.floors
         }
         .onChange(of: store.steps) { _, _ in
+            if isToday { holdLiveValues() }
+        }
+        .onChange(of: store.distanceMeters) { _, _ in
+            if isToday { holdLiveValues() }
+        }
+        .onChange(of: store.floors) { _, _ in
             if isToday { holdLiveValues() }
         }
         .onChange(of: scenePhase) { _, phase in
