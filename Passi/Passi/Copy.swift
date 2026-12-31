@@ -17,6 +17,14 @@ enum Copy {
     static var week: String { String(localized: "week", defaultValue: "week") }
     static var goalTitle: String { String(localized: "goalTitle", defaultValue: "Goal") }
     static var goalHint: String { String(localized: "goalHint", defaultValue: "Tap to change") }
+    static var accentTitle: String { String(localized: "accentTitle", defaultValue: "Color") }
+    static var accentHint: String { String(localized: "accentHint", defaultValue: "Tap to choose a color") }
+    static var accentTerracotta: String { String(localized: "accent.terracotta", defaultValue: "Terracotta") }
+    static var accentForest: String { String(localized: "accent.forest", defaultValue: "Forest") }
+    static var accentOcean: String { String(localized: "accent.ocean", defaultValue: "Ocean") }
+    static var accentPlum: String { String(localized: "accent.plum", defaultValue: "Plum") }
+    static var accentAmber: String { String(localized: "accent.amber", defaultValue: "Amber") }
+    static var accentSlate: String { String(localized: "accent.slate", defaultValue: "Slate") }
     static var save: String { String(localized: "save", defaultValue: "Save") }
     static var cancel: String { String(localized: "cancel", defaultValue: "Cancel") }
     static var done: String { String(localized: "done", defaultValue: "Done") }

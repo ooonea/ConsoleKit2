@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HistoryView: View {
     @EnvironmentObject private var store: StepStore
+    @EnvironmentObject private var accent: AccentStore
     @Environment(\.dismiss) private var dismiss
 
     private var total: Int { store.history.map(\.steps).reduce(0, +) }
@@ -52,7 +53,7 @@ struct HistoryView: View {
             HStack(alignment: .bottom, spacing: 3) {
                 ForEach(store.history) { day in
                     RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .fill(day.steps >= store.goal ? Theme.accent : Theme.ink.opacity(0.2))
+                        .fill(day.steps >= store.goal ? accent.color : Theme.ink.opacity(0.2))
                         .frame(height: max(3, 120 * CGFloat(day.steps) / CGFloat(peak)))
                         .accessibilityLabel("\(Formatting.dayTitle(for: day.date)), \(Formatting.steps(day.steps)) \(Copy.steps)")
                 }

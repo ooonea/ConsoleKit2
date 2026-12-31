@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct PassiApp: App {
     @StateObject private var store = StepStore()
+    @StateObject private var accent = AccentStore()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -13,6 +14,8 @@ struct PassiApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(store)
+                .environmentObject(accent)
+                .tint(accent.color)
                 .task { store.start() }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {

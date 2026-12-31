@@ -1,6 +1,6 @@
 # Stride
 
-A minimal step counter for iPhone, formerly called Passi. A fading intro to choose the goal, today’s steps, the last 7 days, a 30-day history, achievements, widgets, and a local reminder at 18:00 with the steps still missing.
+A minimal step counter for iPhone, formerly called Passi. A fading intro to choose the goal, today’s steps, the last 7 days, a 30-day history, achievements, widgets, a local reminder at 18:00 with the steps still missing, and an accent color chosen by tapping Stride.
 
 Stride reads steps from Apple Health when allowed, which includes Apple Watch, and otherwise from the iPhone motion sensor. The interface follows the iPhone language and is translated into every system language iPhone supports.
 

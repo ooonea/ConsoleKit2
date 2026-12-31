@@ -4,6 +4,7 @@ import UIKit
 /// One day from the week strip. History stays a separate screen for the last 30 days.
 struct DayView: View {
     @EnvironmentObject private var store: StepStore
+    @EnvironmentObject private var accent: AccentStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     let day: DaySteps
@@ -58,7 +59,7 @@ struct DayView: View {
                             .padding(.top, 8)
                         Text(goalCaption)
                             .font(.system(.footnote, design: .rounded))
-                            .foregroundStyle(steps >= store.goal ? Theme.accent : Theme.muted)
+                            .foregroundStyle(steps >= store.goal ? accent.color : Theme.muted)
                     }
                     HStack(spacing: 12) {
                         metric(title: Copy.distance, value: Formatting.distance(meters: shownDistance))

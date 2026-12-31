@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var store: StepStore
+    @EnvironmentObject private var accent: AccentStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showGoal = false
     @State private var showAchievements = false
@@ -113,11 +114,7 @@ struct HomeView: View {
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("Stride")
-                .font(.system(.footnote, design: .rounded).weight(.semibold))
-                .tracking(1.4)
-                .foregroundStyle(Theme.accent)
-                .textCase(.uppercase)
+            StrideWordmark()
             Spacer()
             Text(Formatting.dayTitle(for: Date()))
                 .font(.system(.footnote, design: .rounded))
@@ -132,7 +129,7 @@ struct HomeView: View {
                 .stroke(Theme.track, lineWidth: Theme.ringWidth)
             Circle()
                 .trim(from: 0, to: progress)
-                .stroke(Theme.accent, style: StrokeStyle(lineWidth: Theme.ringWidth, lineCap: .round))
+                .stroke(accent.color, style: StrokeStyle(lineWidth: Theme.ringWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.7), value: progress)
 
@@ -165,7 +162,7 @@ struct HomeView: View {
                     .foregroundStyle(Theme.ink)
                 Text(goalCaption)
                     .font(.system(.footnote, design: .rounded))
-                    .foregroundStyle(store.steps >= store.goal ? Theme.accent : Theme.muted)
+                    .foregroundStyle(store.steps >= store.goal ? accent.color : Theme.muted)
             }
         }
         .buttonStyle(.plain)
@@ -219,7 +216,7 @@ struct HomeView: View {
                     } label: {
                         VStack(spacing: 8) {
                             Capsule()
-                                .fill(Calendar.current.isDateInToday(day.date) ? Theme.accent : Theme.ink.opacity(0.18))
+                                .fill(Calendar.current.isDateInToday(day.date) ? accent.color : Theme.ink.opacity(0.18))
                                 .frame(height: barHeight(steps: day.steps, peak: peak))
                             Text(Formatting.weekdayLetter(for: day.date))
                                 .font(.system(.caption2, design: .rounded).weight(.semibold))

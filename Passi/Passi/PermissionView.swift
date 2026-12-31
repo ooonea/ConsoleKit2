@@ -10,11 +10,7 @@ struct PermissionView: View {
         ZStack {
             Theme.paper.ignoresSafeArea()
             VStack(alignment: .leading, spacing: 0) {
-                Text("Stride")
-                    .font(.system(.footnote, design: .rounded).weight(.semibold))
-                    .tracking(1.4)
-                    .foregroundStyle(Theme.accent)
-                    .textCase(.uppercase)
+                StrideWordmark()
 
                 Spacer()
 
