@@ -14,12 +14,38 @@
 			remoteGlobalIDString = A11PASS1000000000000001;
 			remoteInfo = Passi;
 		};
+		B22WIDG0000000000000022 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A11PASS1000000000000003 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B22WIDG0000000000000001;
+			remoteInfo = StrideWidget;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A11PASS1000000000000004 /* Passi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Passi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A11PASS1000000000000005 /* PassiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PassiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B22WIDG0000000000000004 /* StrideWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StrideWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXBuildFile section */
+		B22WIDG0000000000000021 /* StrideWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B22WIDG0000000000000004 /* StrideWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B22WIDG0000000000000020 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B22WIDG0000000000000021 /* StrideWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		A11PASS1000000000000020 /* Exceptions for "Passi" folder in "Passi" target */ = {
@@ -28,6 +54,14 @@
 				Passi.entitlements,
 			);
 			target = A11PASS1000000000000001 /* Passi */;
+		};
+		B22WIDG0000000000000030 /* Exceptions for "StrideWidget" folder in "StrideWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				StrideWidget.entitlements,
+			);
+			target = B22WIDG0000000000000001 /* StrideWidget */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -43,6 +77,14 @@
 		A11PASS1000000000000007 /* PassiTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = PassiTests;
+			sourceTree = "<group>";
+		};
+		B22WIDG0000000000000006 /* StrideWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B22WIDG0000000000000030 /* Exceptions for "StrideWidget" folder in "StrideWidget" target */,
+			);
+			path = StrideWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -62,6 +104,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B22WIDG0000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -70,6 +119,7 @@
 			children = (
 				A11PASS1000000000000006 /* Passi */,
 				A11PASS1000000000000007 /* PassiTests */,
+				B22WIDG0000000000000006 /* StrideWidget */,
 				A11PASS100000000000000C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -79,6 +129,7 @@
 			children = (
 				A11PASS1000000000000004 /* Passi.app */,
 				A11PASS1000000000000005 /* PassiTests.xctest */,
+				B22WIDG0000000000000004 /* StrideWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -93,10 +144,12 @@
 				A11PASS100000000000000E /* Sources */,
 				A11PASS1000000000000008 /* Frameworks */,
 				A11PASS100000000000000F /* Resources */,
+				B22WIDG0000000000000020 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B22WIDG0000000000000023 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A11PASS1000000000000006 /* Passi */,
@@ -131,6 +184,28 @@
 			productReference = A11PASS1000000000000005 /* PassiTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		B22WIDG0000000000000001 /* StrideWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B22WIDG0000000000000040 /* Build configuration list for PBXNativeTarget "StrideWidget" */;
+			buildPhases = (
+				B22WIDG000000000000000E /* Sources */,
+				B22WIDG0000000000000008 /* Frameworks */,
+				B22WIDG000000000000000F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B22WIDG0000000000000006 /* StrideWidget */,
+			);
+			name = StrideWidget;
+			packageProductDependencies = (
+			);
+			productName = StrideWidget;
+			productReference = B22WIDG0000000000000004 /* StrideWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -143,6 +218,14 @@
 				TargetAttributes = {
 					A11PASS1000000000000001 = {
 						CreatedOnToolsVersion = 16.0;
+						SystemCapabilities = {
+							com.apple.HealthKit = {
+								enabled = 1;
+							};
+						};
+					};
+					B22WIDG0000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
 					};
 					A11PASS1000000000000002 = {
 						CreatedOnToolsVersion = 16.0;
@@ -151,17 +234,26 @@
 				};
 			};
 			buildConfigurationList = A11PASS1000000000000015 /* Build configuration list for PBXProject "Passi" */;
-			developmentRegion = it;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				it,
-				en,
-				es,
-				fr,
-				de,
-				pt,
+				"en",
+				"ar",
+				"de",
+				"es",
+				"fr",
+				"hi",
+				"it",
+				"ja",
+				"ko",
+				"nl",
+				"pl",
+				"pt-BR",
+				"ru",
+				"tr",
+				"zh-Hans",
 				Base,
-			);
+			)
 			mainGroup = A11PASS100000000000000B;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
@@ -171,6 +263,7 @@
 			targets = (
 				A11PASS1000000000000001 /* Passi */,
 				A11PASS1000000000000002 /* PassiTests */,
+				B22WIDG0000000000000001 /* StrideWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -184,6 +277,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A11PASS1000000000000013 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B22WIDG000000000000000F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -207,6 +307,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B22WIDG000000000000000E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -214,6 +321,11 @@
 			isa = PBXTargetDependency;
 			target = A11PASS1000000000000001 /* Passi */;
 			targetProxy = A11PASS1000000000000010 /* PBXContainerItemProxy */;
+		};
+		B22WIDG0000000000000023 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B22WIDG0000000000000001 /* StrideWidget */;
+			targetProxy = B22WIDG0000000000000022 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -272,13 +384,14 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Passi/Passi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Passi;
+				INFOPLIST_KEY_CFBundleDisplayName = Stride;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSMotionUsageDescription = "Passi usa il movimento per contare i passi, la distanza e i piani.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Stride reads your steps, walking distance, and floors from Health, including steps recorded by Apple Watch.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Stride uses motion data to count your steps, distance, and floors.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -289,7 +402,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.passi.counter;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -308,13 +421,14 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Passi/Passi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Passi;
+				INFOPLIST_KEY_CFBundleDisplayName = Stride;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSMotionUsageDescription = "Passi usa il movimento per contare i passi, la distanza e i piani.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Stride reads your steps, walking distance, and floors from Health, including steps recorded by Apple Watch.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Stride uses motion data to count your steps, distance, and floors.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -325,7 +439,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.passi.counter;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -342,11 +456,11 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.passi.counter.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -360,16 +474,70 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.passi.counter.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Passi.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Passi";
+			};
+			name = Release;
+		};
+		B22WIDG0000000000000041 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = StrideWidget/StrideWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StrideWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Stride;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.passi.counter.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B22WIDG0000000000000042 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = StrideWidget/StrideWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StrideWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Stride;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.passi.counter.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -399,6 +567,15 @@
 			buildConfigurations = (
 				A11PASS100000000000001A /* Debug */,
 				A11PASS100000000000001B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B22WIDG0000000000000040 /* Build configuration list for PBXNativeTarget "StrideWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B22WIDG0000000000000041 /* Debug */,
+				B22WIDG0000000000000042 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

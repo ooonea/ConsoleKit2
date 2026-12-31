@@ -1,4 +1,5 @@
 import CoreMotion
+import HealthKit
 import Foundation
 import UIKit
 
@@ -16,6 +17,9 @@ final class StepStore: ObservableObject {
     @Published private(set) var distanceMeters: Double?
     @Published private(set) var floors: Int?
     @Published private(set) var week: [DaySteps] = []
+    /// Last 30 days, oldest first. Days before the motion sensor history rely on Health.
+    @Published private(set) var history: [DaySteps] = []
+    @Published private(set) var usesHealth = false
     @Published private(set) var access: AccessState = .unknown
     @Published private(set) var goal: Int
     @Published private(set) var celebrationCount = 0
@@ -23,6 +27,8 @@ final class StepStore: ObservableObject {
     @Published private(set) var achievementUnlockCount = 0
 
     private let pedometer = CMPedometer()
+    private let health = HealthSteps()
+    private var healthQuery: HKObserverQuery?
     private let defaults: UserDefaults
     private let calendar: Calendar
     private var refreshTask: Task<Void, Never>?
@@ -58,6 +64,7 @@ final class StepStore: ObservableObject {
 
     func requestAccess() async {
         defaults.set(true, forKey: requestedKey)
+        _ = await health.requestAccess()
         await primePedometerPermission()
         await refreshAuthorizationAndData()
     }
@@ -74,6 +81,7 @@ final class StepStore: ObservableObject {
         goal = Formatting.clampGoal(newGoal)
         GoalStore.save(goal, defaults: defaults)
         evaluateCelebration()
+        WidgetSnapshotWriter.write(steps: steps, goal: goal)
     }
 
     func openSettings() {
@@ -82,17 +90,35 @@ final class StepStore: ObservableObject {
     }
 
     private func refreshAuthorizationAndData() async {
-        guard CMPedometer.isStepCountingAvailable() else {
+        let motionAvailable = CMPedometer.isStepCountingAvailable()
+        let healthReadable = await healthSteps(days: 1) != nil
+        usesHealth = healthReadable
+        guard motionAvailable || healthReadable else {
             access = .unavailable
             stopLiveUpdates()
             return
         }
 
+        if !motionAvailable {
+            access = .ready
+            startLiveUpdates()
+            await loadTodayAndWeek()
+            return
+        }
+
         switch CMPedometer.authorizationStatus() {
         case .notDetermined:
-            access = .needsPermission
-            return
+            guard defaults.bool(forKey: requestedKey) else {
+                access = .needsPermission
+                return
+            }
         case .denied, .restricted:
+            if healthReadable {
+                access = .ready
+                startLiveUpdates()
+                await loadTodayAndWeek()
+                return
+            }
             access = .denied
             stopLiveUpdates()
             return
@@ -115,32 +141,57 @@ final class StepStore: ObservableObject {
             startPedometerUpdates()
         }
         let sample = await queryPedometer(from: start, to: Date())
-        steps = sample?.steps ?? 0
-        distanceMeters = sample?.distance
-        floors = sample?.floors
-        week = await loadWeek()
+        async let healthToday = healthSteps(days: 1)
+        async let healthDistance = health.dailyTotals(.distanceWalkingRunning, unit: .meter(), days: 1, calendar: calendar)
+        async let healthFloors = health.dailyTotals(.flightsClimbed, unit: .count(), days: 1, calendar: calendar)
+        let healthStepCount = await healthToday?.last?.steps
+        usesHealth = healthStepCount != nil
+        steps = max(sample?.steps ?? 0, healthStepCount ?? 0)
+
+        let motionDistance = sample?.distance
+        let healthDistanceToday = await healthDistance?.last.map { Double($0.steps) }
+        distanceMeters = [motionDistance, healthDistanceToday].compactMap { $0 }.max()
+        let healthFloorsToday = await healthFloors?.last?.steps
+        floors = [sample?.floors, healthFloorsToday].compactMap { $0 }.max()
+
+        history = await loadHistory(todaySteps: steps)
+        week = Array(history.suffix(7))
+        WidgetSnapshotWriter.write(steps: steps, goal: goal)
         evaluateCelebration()
         evaluateAchievements()
     }
 
-    private func loadWeek() async -> [DaySteps] {
+    /// Daily steps for the last 30 days: the higher of Health and the motion sensor for each day.
+    private func loadHistory(todaySteps: Int) async -> [DaySteps] {
         let today = calendar.startOfDay(for: Date())
+        let healthDays = await healthSteps(days: 30) ?? []
+        let healthByDay = Dictionary(uniqueKeysWithValues: healthDays.map { (calendar.startOfDay(for: $0.date), $0.steps) })
         var days: [DaySteps] = []
-        for offset in (0..<7).reversed() {
+        for offset in (0..<30).reversed() {
             guard let day = calendar.date(byAdding: .day, value: -offset, to: today),
                   let next = calendar.date(byAdding: .day, value: 1, to: day) else { continue }
-            let end = min(next, Date())
-            let motionValue = (await queryPedometer(from: day, to: end))?.steps ?? 0
-            days.append(DaySteps(date: day, steps: motionValue))
-        }
-        if let last = days.indices.last, calendar.isDateInToday(days[last].date) {
-            days[last] = DaySteps(date: days[last].date, steps: max(days[last].steps, steps))
+            var value = healthByDay[day] ?? 0
+            // The motion sensor keeps about seven days of history.
+            if offset < 7 {
+                value = max(value, (await queryPedometer(from: day, to: min(next, Date())))?.steps ?? 0)
+            }
+            if offset == 0 { value = max(value, todaySteps) }
+            days.append(DaySteps(date: day, steps: value))
         }
         return days
     }
 
+    private func healthSteps(days: Int) async -> [DaySteps]? {
+        await health.dailyTotals(.stepCount, unit: .count(), days: days, calendar: calendar)
+    }
+
     private func startLiveUpdates() {
         startPedometerUpdates()
+        if healthQuery == nil {
+            healthQuery = health.observeSteps { [weak self] in
+                Task { @MainActor in await self?.refresh() }
+            }
+        }
         refreshTask?.cancel()
         refreshTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -153,6 +204,8 @@ final class StepStore: ObservableObject {
 
     private func stopLiveUpdates() {
         pedometer.stopUpdates()
+        health.stop(healthQuery)
+        healthQuery = nil
         liveUpdatesStart = nil
         refreshTask?.cancel()
         refreshTask = nil
@@ -174,7 +227,7 @@ final class StepStore: ObservableObject {
 
     private func applyLivePedometer(_ sample: PedometerSample, since start: Date) {
         guard access == .ready, start == calendar.startOfDay(for: Date()) else { return }
-        steps = sample.steps
+        steps = max(sample.steps, usesHealth ? steps : 0)
         if let distance = sample.distance {
             distanceMeters = distance
         }
@@ -182,10 +235,14 @@ final class StepStore: ObservableObject {
             self.floors = floors
         }
         if let index = week.indices.last, calendar.isDateInToday(week[index].date) {
-            week[index] = DaySteps(date: week[index].date, steps: sample.steps)
+            week[index] = DaySteps(date: week[index].date, steps: max(week[index].steps, steps))
+        }
+        if let index = history.indices.last, calendar.isDateInToday(history[index].date) {
+            history[index] = DaySteps(date: history[index].date, steps: max(history[index].steps, steps))
         }
         evaluateCelebration()
         evaluateAchievements()
+        WidgetSnapshotWriter.write(steps: steps, goal: goal)
     }
 
     private func evaluateAchievements() {
@@ -266,11 +323,18 @@ final class StepStore: ObservableObject {
         goal = GoalStore.load(defaults: defaults)
         let today = calendar.startOfDay(for: Date())
         let samples = [6_240, 9_180, 4_760, 11_020, 7_540, 10_460, 8_432]
-        week = samples.enumerated().compactMap { index, value in
+        let month = [9120, 11040, 3980, 7650, 12480, 6890, 4320, 9870, 10110, 5540, 8760, 13200, 7210, 6050, 9440, 10880, 4760, 8120, 11650, 3990, 7480, 10230, 8910]
+            history = (month + samples).enumerated().compactMap { index, value in
+                guard let day = calendar.date(byAdding: .day, value: index - 29, to: today) else { return nil }
+                return DaySteps(date: day, steps: value)
+            }
+            week = samples.enumerated().compactMap { index, value in
             guard let day = calendar.date(byAdding: .day, value: index - 6, to: today) else { return nil }
             return DaySteps(date: day, steps: value)
         }
+        history = week
         evaluateAchievements()
+        WidgetSnapshotWriter.write(steps: steps, goal: goal)
     }
     #endif
 }
