@@ -9,7 +9,6 @@ BUILD_DIR="${ROOT}/build"
 ARCHIVE="${BUILD_DIR}/Passi.xcarchive"
 PAYLOAD="${BUILD_DIR}/Payload"
 DIST="${ROOT}/dist"
-IPA="${DIST}/Passi.ipa"
 
 rm -rf "${BUILD_DIR}" "${DIST}"
 mkdir -p "${BUILD_DIR}" "${DIST}"
@@ -42,6 +41,15 @@ if codesign -d --entitlements :- "${PAYLOAD}/Passi.app" 2>/dev/null | grep -Eq "
   echo "The SideInstaller build must not carry HealthKit or App Group entitlements" >&2
   exit 1
 fi
+
+DISPLAY_NAME="$(plutil -extract CFBundleDisplayName raw "${PAYLOAD}/Passi.app/Info.plist")"
+VERSION="$(plutil -extract CFBundleShortVersionString raw "${PAYLOAD}/Passi.app/Info.plist")"
+BUILD="$(plutil -extract CFBundleVersion raw "${PAYLOAD}/Passi.app/Info.plist")"
+if [[ -z "${DISPLAY_NAME}" || -z "${VERSION}" || -z "${BUILD}" ]]; then
+  echo "The built app is missing its display name, version, or build" >&2
+  exit 1
+fi
+IPA="${DIST}/${DISPLAY_NAME}-${VERSION}-${BUILD}.ipa"
 
 (
   cd "${BUILD_DIR}"
