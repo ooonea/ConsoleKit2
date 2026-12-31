@@ -76,6 +76,8 @@ final class AchievementTests: XCTestCase {
         }
         for language in Bundle.main.localizations where language != "Base" {
             let path = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"), language)
+            // Xcode also creates an empty pt.lproj next to pt-BR.lproj; with no strings, iOS falls back.
+            guard FileManager.default.fileExists(atPath: path + "/Localizable.strings") else { continue }
             let bundle = try XCTUnwrap(Bundle(path: path))
             for key in ["ofGoal", "remaining", "stepsAccessibility", "unlockedCount"] {
                 let english = Bundle.main.localizedString(forKey: key, value: nil, table: nil)

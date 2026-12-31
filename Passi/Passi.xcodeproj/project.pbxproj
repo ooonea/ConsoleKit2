@@ -253,7 +253,7 @@
 				"tr",
 				"zh-Hans",
 				Base,
-			)
+			);
 			mainGroup = A11PASS100000000000000B;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
