@@ -25,6 +25,10 @@ enum Copy {
     static var accentPlum: String { String(localized: "accent.plum", defaultValue: "Plum") }
     static var accentAmber: String { String(localized: "accent.amber", defaultValue: "Amber") }
     static var accentSlate: String { String(localized: "accent.slate", defaultValue: "Slate") }
+    static var appearanceTitle: String { String(localized: "appearanceTitle", defaultValue: "Appearance") }
+    static var appearanceLight: String { String(localized: "appearance.light", defaultValue: "Light") }
+    static var appearanceOLED: String { String(localized: "appearance.oled", defaultValue: "OLED") }
+    static var appearanceAuto: String { String(localized: "appearance.auto", defaultValue: "Auto") }
     static var save: String { String(localized: "save", defaultValue: "Save") }
     static var cancel: String { String(localized: "cancel", defaultValue: "Cancel") }
     static var done: String { String(localized: "done", defaultValue: "Done") }

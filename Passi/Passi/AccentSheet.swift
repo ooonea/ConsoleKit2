@@ -54,12 +54,14 @@ struct AccentSheet: View {
         }
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
+        .background(Theme.paper)
     }
 }
 
 /// The Stride wordmark. Tapping it opens the accent palette.
 struct StrideWordmark: View {
     @EnvironmentObject private var accent: AccentStore
+    @EnvironmentObject private var appearance: AppearanceStore
     @State private var showAccent = false
 
     var body: some View {
@@ -78,6 +80,7 @@ struct StrideWordmark: View {
             AccentSheet()
                 .environmentObject(accent)
                 .tint(accent.color)
+                .preferredColorScheme(appearance.colorScheme)
         }
     }
 }

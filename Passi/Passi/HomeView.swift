@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var store: StepStore
     @EnvironmentObject private var accent: AccentStore
+    @EnvironmentObject private var appearance: AppearanceStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showGoal = false
     @State private var showAchievements = false
@@ -48,15 +49,19 @@ struct HomeView: View {
             }
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
+            .preferredColorScheme(appearance.colorScheme)
         }
         .sheet(isPresented: $showAchievements) {
             AchievementsView()
+                .preferredColorScheme(appearance.colorScheme)
         }
         .sheet(isPresented: $showHistory) {
             HistoryView()
+                .preferredColorScheme(appearance.colorScheme)
         }
         .sheet(item: $selectedDay) { day in
             DayView(day: day)
+                .preferredColorScheme(appearance.colorScheme)
         }
         // One haptic per update: reaching the goal often unlocks an achievement in the same refresh.
         .sensoryFeedback(.success, trigger: store.celebrationCount + store.achievementUnlockCount)
@@ -113,13 +118,15 @@ struct HomeView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
-            StrideWordmark()
-            Spacer()
-            Text(Formatting.dayTitle(for: Date()))
-                .font(.system(.footnote, design: .rounded))
-                .foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.trailing)
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 4) {
+                StrideWordmark()
+                Text(Formatting.dayTitle(for: Date()))
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(Theme.muted)
+            }
+            Spacer(minLength: 12)
+            AppearancePicker()
         }
     }
 
@@ -216,7 +223,7 @@ struct HomeView: View {
                     } label: {
                         VStack(spacing: 8) {
                             Capsule()
-                                .fill(Calendar.current.isDateInToday(day.date) ? accent.color : Theme.ink.opacity(0.18))
+                                .fill(Calendar.current.isDateInToday(day.date) ? accent.color : Theme.ink.opacity(0.28))
                                 .frame(height: barHeight(steps: day.steps, peak: peak))
                             Text(Formatting.weekdayLetter(for: day.date))
                                 .font(.system(.caption2, design: .rounded).weight(.semibold))
