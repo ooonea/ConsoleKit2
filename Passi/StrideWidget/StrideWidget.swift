@@ -54,11 +54,11 @@ struct StepsWidgetView: View {
                 Text(entry.steps.formatted())
                     .font(.headline)
                 ProgressView(value: entry.progress)
-                Text(String(localized: "widget.goal", defaultValue: "Goal \(entry.goal.formatted())"))
+                Text(String(format: String(localized: "widget.goal", defaultValue: "Goal %@"), entry.goal.formatted()))
                     .font(.caption2)
             }
         case .accessoryInline:
-            Text(String(localized: "widget.inline", defaultValue: "\(entry.steps.formatted()) steps"))
+            Text(String(format: String(localized: "widget.inline", defaultValue: "%@ steps"), entry.steps.formatted()))
         default:
             VStack(alignment: .leading, spacing: 6) {
                 ZStack {
@@ -73,7 +73,7 @@ struct StepsWidgetView: View {
                         .lineLimit(1)
                         .padding(12)
                 }
-                Text(String(localized: "widget.goal", defaultValue: "Goal \(entry.goal.formatted())"))
+                Text(String(format: String(localized: "widget.goal", defaultValue: "Goal %@"), entry.goal.formatted()))
                     .font(.system(.caption, design: .rounded))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity)

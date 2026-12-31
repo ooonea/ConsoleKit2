@@ -29,6 +29,7 @@ final class StepStore: ObservableObject {
     private let pedometer = CMPedometer()
     private let health = HealthSteps()
     private var healthQuery: HKObserverQuery?
+    private var loadGeneration = 0
     private let defaults: UserDefaults
     private let calendar: Calendar
     private var refreshTask: Task<Void, Never>?
@@ -37,6 +38,7 @@ final class StepStore: ObservableObject {
     private var usingDemo = false
 
     private let requestedKey = "passi.didRequestAccess"
+    private let healthRequestedKey = "stride.didRequestHealth"
 
     init(defaults: UserDefaults = .standard, calendar: Calendar = .autoupdatingCurrent) {
         self.defaults = defaults
@@ -59,12 +61,23 @@ final class StepStore: ObservableObject {
             access = .needsPermission
             return
         }
-        Task { await refreshAuthorizationAndData() }
+        Task {
+            // Installs updated from Passi already answered the motion prompt but were never asked about Health.
+            await requestHealthIfNeeded()
+            await refreshAuthorizationAndData()
+        }
+    }
+
+    private func requestHealthIfNeeded() async {
+        guard HealthSteps.isAvailable, !defaults.bool(forKey: healthRequestedKey) else { return }
+        if await health.requestAccess() {
+            defaults.set(true, forKey: healthRequestedKey)
+        }
     }
 
     func requestAccess() async {
         defaults.set(true, forKey: requestedKey)
-        _ = await health.requestAccess()
+        await requestHealthIfNeeded()
         await primePedometerPermission()
         await refreshAuthorizationAndData()
     }
@@ -92,7 +105,7 @@ final class StepStore: ObservableObject {
     private func refreshAuthorizationAndData() async {
         let motionAvailable = CMPedometer.isStepCountingAvailable()
         let healthReadable = await healthSteps(days: 1) != nil
-        usesHealth = healthReadable
+        usesHealth = healthReadable && defaults.bool(forKey: healthRequestedKey)
         guard motionAvailable || healthReadable else {
             access = .unavailable
             stopLiveUpdates()
@@ -140,21 +153,31 @@ final class StepStore: ObservableObject {
         if liveUpdatesStart != start {
             startPedometerUpdates()
         }
+        // Several refreshes can overlap; only the newest one may publish its results.
+        loadGeneration += 1
+        let generation = loadGeneration
         let sample = await queryPedometer(from: start, to: Date())
         async let healthToday = healthSteps(days: 1)
         async let healthDistance = health.dailyTotals(.distanceWalkingRunning, unit: .meter(), days: 1, calendar: calendar)
         async let healthFloors = health.dailyTotals(.flightsClimbed, unit: .count(), days: 1, calendar: calendar)
         let healthStepCount = await healthToday?.last?.steps
-        usesHealth = healthStepCount != nil
-        steps = max(sample?.steps ?? 0, healthStepCount ?? 0)
-
         let motionDistance = sample?.distance
         let healthDistanceToday = await healthDistance?.last.map { Double($0.steps) }
-        distanceMeters = [motionDistance, healthDistanceToday].compactMap { $0 }.max()
         let healthFloorsToday = await healthFloors?.last?.steps
-        floors = [sample?.floors, healthFloorsToday].compactMap { $0 }.max()
+        guard generation == loadGeneration, start == calendar.startOfDay(for: Date()) else { return }
 
-        history = await loadHistory(todaySteps: steps)
+        // Health never says whether reading was denied; it simply returns no samples.
+        // Treat Health as in use only once it has actually returned data.
+        if (healthStepCount ?? 0) > 0 { usesHealth = true }
+        // Live updates may have moved the count forward while these queries ran.
+        steps = max(steps, sample?.steps ?? 0, healthStepCount ?? 0)
+
+        distanceMeters = [distanceMeters, motionDistance, healthDistanceToday].compactMap { $0 }.max()
+        floors = [floors, sample?.floors, healthFloorsToday].compactMap { $0 }.max()
+
+        let loadedHistory = await loadHistory(todaySteps: steps)
+        guard generation == loadGeneration else { return }
+        history = loadedHistory
         week = Array(history.suffix(7))
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
         evaluateCelebration()
@@ -228,10 +251,10 @@ final class StepStore: ObservableObject {
     private func applyLivePedometer(_ sample: PedometerSample, since start: Date) {
         guard access == .ready, start == calendar.startOfDay(for: Date()) else { return }
         steps = max(sample.steps, usesHealth ? steps : 0)
-        if let distance = sample.distance {
+        if let distance = sample.distance, distance > (distanceMeters ?? 0) {
             distanceMeters = distance
         }
-        if let floors = sample.floors {
+        if let floors = sample.floors, floors > (self.floors ?? 0) {
             self.floors = floors
         }
         if let index = week.indices.last, calendar.isDateInToday(week[index].date) {
@@ -332,7 +355,6 @@ final class StepStore: ObservableObject {
             guard let day = calendar.date(byAdding: .day, value: index - 6, to: today) else { return nil }
             return DaySteps(date: day, steps: value)
         }
-        history = week
         evaluateAchievements()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
     }
