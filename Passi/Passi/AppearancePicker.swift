@@ -1,28 +1,22 @@
 import SwiftUI
 
-/// The theme selector itself: light, OLED, and auto, always visible.
+/// One icon. Each tap moves Light, OLED, Auto, then Light again. The icon shows the current mode.
 struct AppearancePicker: View {
     @EnvironmentObject private var appearance: AppearanceStore
     @EnvironmentObject private var accent: AccentStore
 
     var body: some View {
-        HStack(spacing: 6) {
-            ForEach(AppearanceID.allCases) { id in
-                Button {
-                    appearance.select(id)
-                } label: {
-                    Image(systemName: id.symbol)
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(appearance.id == id ? Theme.paper : Theme.ink)
-                        .frame(width: 30, height: 30)
-                        .background(appearance.id == id ? accent.color : Theme.card, in: Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(id.title)
-                .accessibilityAddTraits(appearance.id == id ? [.isSelected] : [])
-            }
+        Button {
+            appearance.cycle()
+        } label: {
+            Image(systemName: appearance.id.symbol)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Theme.paper)
+                .frame(width: 32, height: 32)
+                .background(accent.color, in: Circle())
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(Copy.appearanceTitle)
+        .buttonStyle(.plain)
+        .accessibilityLabel(appearance.id.title)
+        .accessibilityHint(Copy.appearanceHint)
     }
 }

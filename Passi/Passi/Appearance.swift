@@ -25,6 +25,15 @@ enum AppearanceID: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Light, then OLED, then Auto, then Light again.
+    var next: AppearanceID {
+        switch self {
+        case .light: .oled
+        case .oled: .auto
+        case .auto: .light
+        }
+    }
+
     /// Window override. Auto uses unspecified so the iPhone appearance comes back
     /// even after Light or OLED had forced a scheme.
     var interfaceStyle: UIUserInterfaceStyle {
@@ -82,6 +91,10 @@ final class AppearanceStore: ObservableObject {
         self.id = id
         AppearanceMemory.save(id, defaults: defaults)
         AppearanceWindow.apply(id)
+    }
+
+    func cycle() {
+        select(id.next)
     }
 
     func applyToWindows() {
