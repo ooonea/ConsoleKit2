@@ -7,9 +7,9 @@ Stride reads steps from Apple Health when allowed, which includes Apple Watch, a
 ## Builds
 
 - **App Store:** open `Passi.xcodeproj` in Xcode with a paid team. This build includes HealthKit, App Groups, and the widget. See `AppStore/README.md`.
-- **SideStore:** run `./Scripts/build-ipa.sh` on a Mac with Xcode. Free Apple IDs cannot sign HealthKit or App Groups, so this build counts steps with the motion sensor only.
+- **SideInstaller:** run `./Scripts/build-ipa.sh` on a Mac with Xcode. Free Apple IDs cannot sign HealthKit or App Groups, so this build counts steps with the motion sensor only.
 
-The bundle identifier stays `app.passi.counter`, so SideStore installs Stride as an update of Passi and keeps the saved goal.
+The bundle identifier stays `app.passi.counter`, so SideInstaller installs Stride as an update of Passi and keeps the saved goal.
 
 ## Simulator
 

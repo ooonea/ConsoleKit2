@@ -2,7 +2,7 @@ import Foundation
 import HealthKit
 
 /// Reads steps, distance, and floors from Health, which also includes Apple Watch.
-/// Every call fails softly: without the HealthKit entitlement (SideStore builds) the app keeps using the motion sensor.
+/// Every call fails softly: without the HealthKit entitlement (SideInstaller builds) the app keeps using the motion sensor.
 final class HealthSteps: Sendable {
     private let store = HKHealthStore()
 

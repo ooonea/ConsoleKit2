@@ -7,7 +7,7 @@ Everything needed to publish Stride, except the parts only the account holder ca
 | Item | Where |
 | --- | --- |
 | App Store build with HealthKit, App Groups, and the widget | Open `Passi.xcodeproj` in Xcode with a paid team |
-| SideStore build without paid entitlements | `Scripts/build-ipa.sh` produces `dist/Passi.ipa` |
+| SideInstaller build without paid entitlements | `Scripts/build-ipa.sh` produces `dist/Passi.ipa` |
 | Privacy manifest | `Passi/PrivacyInfo.xcprivacy`, `StrideWidget/PrivacyInfo.xcprivacy` |
 | Listing texts in English | `AppStore/listing-en.md` |
 | Privacy policy, ready to publish on a web page | `AppStore/privacy-policy.md` |

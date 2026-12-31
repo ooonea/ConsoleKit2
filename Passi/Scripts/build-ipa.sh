@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the SideStore IPA. SideStore with a free Apple ID cannot sign HealthKit or App Groups,
+# Builds the SideInstaller IPA. SideInstaller with a free Apple ID cannot sign HealthKit or App Groups,
 # so those entitlements are removed here. In that build Stride counts steps with the motion sensor,
 # and the widget shows the last count saved while the app group was available, or zero.
 set -euo pipefail
@@ -35,11 +35,11 @@ fi
 mkdir -p "${PAYLOAD}"
 cp -R "${APP}" "${PAYLOAD}/Passi.app"
 
-# SideStore re-signs the IPA. Keep the bundle unsigned.
+# SideInstaller re-signs the IPA. Keep the bundle unsigned.
 rm -f "${PAYLOAD}/Passi.app/embedded.mobileprovision"
 find "${PAYLOAD}/Passi.app" -name embedded.mobileprovision -delete
 if codesign -d --entitlements :- "${PAYLOAD}/Passi.app" 2>/dev/null | grep -Eq "com.apple.developer.healthkit|application-groups"; then
-  echo "The SideStore build must not carry HealthKit or App Group entitlements" >&2
+  echo "The SideInstaller build must not carry HealthKit or App Group entitlements" >&2
   exit 1
 fi
 
