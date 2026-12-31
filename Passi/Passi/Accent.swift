@@ -3,6 +3,7 @@ import UIKit
 import WidgetKit
 
 /// A short palette. The first color is the original Stride terracotta.
+/// Light and dark values are chosen so each accent stays readable as text and as a fill.
 enum AccentID: String, CaseIterable, Identifiable {
     case terracotta
     case forest
@@ -13,21 +14,34 @@ enum AccentID: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var color: Color {
+    /// sRGB channels used on paper (light appearance).
+    var lightRGB: (Double, Double, Double) {
         switch self {
-        case .terracotta:
-            Color(light: rgb(0.776, 0.353, 0.196), dark: rgb(0.886, 0.455, 0.290))
-        case .forest:
-            Color(light: rgb(0.286, 0.478, 0.345), dark: rgb(0.420, 0.620, 0.470))
-        case .ocean:
-            Color(light: rgb(0.196, 0.400, 0.620), dark: rgb(0.380, 0.580, 0.780))
-        case .plum:
-            Color(light: rgb(0.490, 0.286, 0.490), dark: rgb(0.680, 0.430, 0.670))
-        case .amber:
-            Color(light: rgb(0.690, 0.455, 0.145), dark: rgb(0.820, 0.590, 0.250))
-        case .slate:
-            Color(light: rgb(0.310, 0.365, 0.430), dark: rgb(0.560, 0.620, 0.690))
+        case .terracotta: (0.691, 0.314, 0.174)
+        case .forest: (0.277, 0.464, 0.335)
+        case .ocean: (0.196, 0.400, 0.620)
+        case .plum: (0.490, 0.286, 0.490)
+        case .amber: (0.580, 0.382, 0.122)
+        case .slate: (0.310, 0.365, 0.430)
         }
+    }
+
+    /// sRGB channels used on OLED black.
+    var darkRGB: (Double, Double, Double) {
+        switch self {
+        case .terracotta: (0.886, 0.455, 0.290)
+        case .forest: (0.420, 0.620, 0.470)
+        case .ocean: (0.380, 0.580, 0.780)
+        case .plum: (0.680, 0.430, 0.670)
+        case .amber: (0.820, 0.590, 0.250)
+        case .slate: (0.560, 0.620, 0.690)
+        }
+    }
+
+    var color: Color {
+        let light = lightRGB
+        let dark = darkRGB
+        return Color(light: rgb(light.0, light.1, light.2), dark: rgb(dark.0, dark.1, dark.2))
     }
 
     var title: String {

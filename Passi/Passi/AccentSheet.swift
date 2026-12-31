@@ -54,6 +54,7 @@ struct AccentSheet: View {
         }
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
+        .background(Theme.paper)
     }
 }
 

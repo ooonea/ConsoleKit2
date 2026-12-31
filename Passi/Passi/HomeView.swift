@@ -113,13 +113,15 @@ struct HomeView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
-            StrideWordmark()
-            Spacer()
-            Text(Formatting.dayTitle(for: Date()))
-                .font(.system(.footnote, design: .rounded))
-                .foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.trailing)
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 4) {
+                StrideWordmark()
+                Text(Formatting.dayTitle(for: Date()))
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(Theme.muted)
+            }
+            Spacer(minLength: 12)
+            AppearancePicker()
         }
     }
 
@@ -216,7 +218,7 @@ struct HomeView: View {
                     } label: {
                         VStack(spacing: 8) {
                             Capsule()
-                                .fill(Calendar.current.isDateInToday(day.date) ? accent.color : Theme.ink.opacity(0.18))
+                                .fill(Calendar.current.isDateInToday(day.date) ? accent.color : Theme.ink.opacity(0.28))
                                 .frame(height: barHeight(steps: day.steps, peak: peak))
                             Text(Formatting.weekdayLetter(for: day.date))
                                 .font(.system(.caption2, design: .rounded).weight(.semibold))
