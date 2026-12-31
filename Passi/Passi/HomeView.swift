@@ -116,7 +116,7 @@ struct HomeView: View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 4) {
                 StrideWordmark()
-                Text(Formatting.dayTitle(for: Date()))
+                Text(Formatting.homeDayTitle(for: Date()))
                     .font(.system(.footnote, design: .rounded))
                     .foregroundStyle(Theme.muted)
             }

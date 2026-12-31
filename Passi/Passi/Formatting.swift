@@ -47,4 +47,12 @@ enum Formatting {
         formatter.setLocalizedDateFormatFromTemplate("EEEE d MMMM")
         return formatter.string(from: date)
     }
+
+    /// Short home date: locale abbreviated weekday and month, with that locale's own order and punctuation.
+    static func homeDayTitle(for date: Date, locale: Locale = .current) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.setLocalizedDateFormatFromTemplate("EEE d MMM")
+        return formatter.string(from: date)
+    }
 }

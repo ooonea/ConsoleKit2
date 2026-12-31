@@ -79,7 +79,7 @@ final class AchievementTests: XCTestCase {
             // Xcode also creates an empty pt.lproj next to pt-BR.lproj; with no strings, iOS falls back.
             guard FileManager.default.fileExists(atPath: path + "/Localizable.strings") else { continue }
             let bundle = try XCTUnwrap(Bundle(path: path))
-            for key in ["ofGoal", "remaining", "stepsAccessibility", "unlockedCount", "reminderBody"] {
+            for key in ["ofGoal", "remaining", "stepsAccessibility", "unlockedCount", "reminderBody", "badgeNotice"] {
                 let english = Bundle.main.localizedString(forKey: key, value: nil, table: nil)
                 let translated = bundle.localizedString(forKey: key, value: "missing", table: nil)
                 XCTAssertNotEqual(translated, "missing", "\(language) \(key)")

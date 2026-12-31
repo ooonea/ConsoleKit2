@@ -3,6 +3,7 @@ import Foundation
 enum GoalStore {
     static let key = "passi.dailyGoal"
     static let celebratedDayKey = "passi.celebratedDay"
+    static let goalNoticeDayKey = "stride.goalNoticeDay"
 
     static func load(defaults: UserDefaults = .standard) -> Int {
         let stored = defaults.object(forKey: key) as? Int
@@ -27,5 +28,19 @@ enum GoalStore {
 
     static func markCelebrated(now: Date = Date(), defaults: UserDefaults = .standard, calendar: Calendar = .current) {
         defaults.set(dayStamp(for: now, calendar: calendar), forKey: celebratedDayKey)
+    }
+
+    static func shouldAnnounceGoal(steps: Int, goal: Int, now: Date = Date(), defaults: UserDefaults = .standard, calendar: Calendar = .current) -> Bool {
+        guard steps >= goal, goal > 0 else { return false }
+        return defaults.string(forKey: goalNoticeDayKey) != dayStamp(for: now, calendar: calendar)
+    }
+
+    static func markGoalAnnounced(now: Date = Date(), defaults: UserDefaults = .standard, calendar: Calendar = .current) {
+        defaults.set(dayStamp(for: now, calendar: calendar), forKey: goalNoticeDayKey)
+    }
+
+    static func clearGoalAnnounced(now: Date = Date(), defaults: UserDefaults = .standard, calendar: Calendar = .current) {
+        guard defaults.string(forKey: goalNoticeDayKey) == dayStamp(for: now, calendar: calendar) else { return }
+        defaults.removeObject(forKey: goalNoticeDayKey)
     }
 }

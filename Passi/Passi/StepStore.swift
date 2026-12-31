@@ -59,6 +59,7 @@ final class StepStore: ObservableObject {
         let demo = false
         #endif
         self.needsIntro = !demo && !defaults.bool(forKey: introKey)
+        StrideNotice.seedAnnouncedBadges(record: achievements, defaults: defaults)
     }
 
     func start() {
@@ -111,6 +112,7 @@ final class StepStore: ObservableObject {
         evaluateCelebration()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
         syncReminder()
+        Task { await announceNotices() }
     }
 
     func finishIntro(goal newGoal: Int) async {
@@ -118,6 +120,7 @@ final class StepStore: ObservableObject {
         defaults.set(true, forKey: introKey)
         needsIntro = false
         await askForNotificationsIfNeeded()
+        await announceNotices()
     }
 
     /// Ask only after the intro is finished, access is ready, and today's steps are loaded.
@@ -131,6 +134,7 @@ final class StepStore: ObservableObject {
             _ = await EveningReminder.requestAuthorization()
         }
         syncReminder()
+        await announceNotices()
     }
 
     func openSettings() {
@@ -219,9 +223,10 @@ final class StepStore: ObservableObject {
         stepsKnown = true
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
         evaluateCelebration()
-        evaluateAchievements()
-        // Steps are known only now. Ask here so a prompt skipped before access is not lost.
+        _ = evaluateAchievements()
+        // Ask first so a badge unlocked on this load can be announced after permission is granted.
         await askForNotificationsIfNeeded()
+        await announceNotices()
     }
 
     /// Daily steps for the last 30 days: the higher of Health and the motion sensor for each day.
@@ -305,10 +310,11 @@ final class StepStore: ObservableObject {
             history[index] = DaySteps(date: history[index].date, steps: max(history[index].steps, steps))
         }
         evaluateCelebration()
-        evaluateAchievements()
+        _ = evaluateAchievements()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
         // A live update rewrites the full schedule, so later evenings stay queued even if a previous schedule was interrupted.
         syncReminder()
+        Task { await announceNotices() }
     }
 
     private func syncReminder() {
@@ -319,10 +325,11 @@ final class StepStore: ObservableObject {
         Task { await EveningReminder.sync(steps: steps, goal: goal, generation: generation, calendar: calendar) }
     }
 
-    private func evaluateAchievements() {
+    @discardableResult
+    private func evaluateAchievements() -> [AchievementID] {
         var record = achievements
         let fresh = AchievementEngine.evaluate(record: &record, today: Date(), todaySteps: steps, week: week, goal: goal, calendar: calendar)
-        guard record != achievements else { return }
+        guard record != achievements else { return [] }
         achievements = record
         if !usingDemo {
             AchievementStore.save(record, defaults: defaults)
@@ -330,6 +337,18 @@ final class StepStore: ObservableObject {
         if !fresh.isEmpty {
             achievementUnlockCount += 1
         }
+        return fresh
+    }
+
+    /// Re-read the sensors, then post a goal or badge notice from that live count.
+    private func announceNotices() async {
+        guard !usingDemo, !needsIntro, access == .ready else { return }
+        let awaiting = StrideNotice.badgesAwaitingNotice(record: achievements, announced: StrideNotice.announcedBadges(defaults: defaults))
+        let goalStillOpen = GoalStore.shouldAnnounceGoal(steps: steps, goal: goal, defaults: defaults, calendar: calendar)
+        guard goalStillOpen || !awaiting.isEmpty else { return }
+        guard let live = await EveningReminder.readLiveSteps() else { return }
+        await StrideNotice.announceGoal(liveSteps: live, goal: goal, calendar: calendar, defaults: defaults)
+        await StrideNotice.announceBadges(awaiting, record: achievements, liveSteps: live, goal: goal, week: week, calendar: calendar, defaults: defaults)
     }
 
     private func primePedometerPermission() async {
