@@ -20,53 +20,56 @@ struct IntroView: View {
     var body: some View {
         ZStack {
             Theme.paper.ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Stride")
-                    .font(.system(.footnote, design: .rounded).weight(.semibold))
-                    .tracking(1.4)
-                    .foregroundStyle(Theme.accent)
-                    .textCase(.uppercase)
-                    .opacity(showName ? 1 : 0)
+            // Scroll when a short screen or larger text would otherwise push Continue out of reach.
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Stride")
+                        .font(.system(.footnote, design: .rounded).weight(.semibold))
+                        .tracking(1.4)
+                        .foregroundStyle(Theme.accent)
+                        .textCase(.uppercase)
+                        .opacity(showName ? 1 : 0)
 
-                Spacer()
+                    Text(Copy.introTitle)
+                        .font(.system(size: 40, weight: .medium, design: .serif))
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 28)
+                        .opacity(showTitle ? 1 : 0)
+                        .offset(y: showTitle ? 0 : 10)
 
-                Text(Copy.introTitle)
-                    .font(.system(size: 40, weight: .medium, design: .serif))
-                    .foregroundStyle(Theme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .opacity(showTitle ? 1 : 0)
-                    .offset(y: showTitle ? 0 : 10)
+                    Text(Copy.introBody)
+                        .font(.system(.body, design: .rounded))
+                        .foregroundStyle(Theme.muted)
+                        .padding(.top, 16)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .opacity(showTitle ? 1 : 0)
 
-                Text(Copy.introBody)
-                    .font(.system(.body, design: .rounded))
-                    .foregroundStyle(Theme.muted)
-                    .padding(.top, 16)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .opacity(showTitle ? 1 : 0)
+                    GoalPicker(draft: $draft)
+                        .padding(.top, 36)
+                        .opacity(showGoal ? 1 : 0)
+                        .offset(y: showGoal ? 0 : 14)
 
-                GoalPicker(draft: $draft)
-                    .padding(.top, 36)
-                    .opacity(showGoal ? 1 : 0)
-                    .offset(y: showGoal ? 0 : 14)
-
-                Spacer()
-
-                Button {
-                    onContinue(draft)
-                } label: {
-                    Text(Copy.introContinue)
-                        .font(.system(.body, design: .rounded).weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .foregroundStyle(Theme.paper)
-                        .background(Theme.ink, in: Capsule())
+                    Button {
+                        onContinue(draft)
+                    } label: {
+                        Text(Copy.introContinue)
+                            .font(.system(.body, design: .rounded).weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 16)
+                            .foregroundStyle(Theme.paper)
+                            .background(Theme.ink, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 28)
+                    .opacity(showAction ? 1 : 0)
+                    .offset(y: showAction ? 0 : 8)
                 }
-                .buttonStyle(.plain)
-                .opacity(showAction ? 1 : 0)
-                .offset(y: showAction ? 0 : 8)
+                .padding(.horizontal, 28)
+                .padding(.vertical, 24)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 28)
-            .padding(.vertical, 24)
+            .scrollBounceBehavior(.basedOnSize)
         }
         .onAppear(perform: reveal)
     }

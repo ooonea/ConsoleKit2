@@ -40,6 +40,32 @@ final class EveningReminderTests: XCTestCase {
         XCTAssertNil(planned[0].remaining)
     }
 
+    func testLiveUpdateAroundSixLeavesTodaysReminderAlone() {
+        let before = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 17, minute: 59))!
+        XCTAssertEqual(EveningReminder.todayChange(now: before, steps: 4_000, goal: 10_000, calendar: calendar), .replace(remaining: 6_000))
+        XCTAssertEqual(EveningReminder.todayChange(now: before, steps: 10_000, goal: 10_000, calendar: calendar), .cancel)
+
+        let atSix = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 18, minute: 0))!
+        XCTAssertEqual(EveningReminder.todayChange(now: atSix, steps: 4_000, goal: 10_000, calendar: calendar), .leave)
+        XCTAssertEqual(EveningReminder.todayChange(now: atSix, steps: 10_000, goal: 10_000, calendar: calendar), .leave)
+    }
+
+    func testFailedReadsDoNotBecomeZeroSteps() {
+        XCTAssertNil(EveningReminder.refreshedSteps(motion: nil, health: nil, previous: nil))
+        XCTAssertEqual(EveningReminder.refreshedSteps(motion: nil, health: nil, previous: 8_200), 8_200)
+        XCTAssertEqual(EveningReminder.refreshedSteps(motion: 3_000, health: nil, previous: 8_200), 8_200)
+        XCTAssertEqual(EveningReminder.refreshedSteps(motion: 9_100, health: 4_000, previous: 8_200), 9_100)
+    }
+
+    func testOlderReminderUpdateIsNotCurrent() async {
+        let first = await ReminderGate.shared.nextGeneration()
+        let second = await ReminderGate.shared.nextGeneration()
+        let firstIsCurrent = await ReminderGate.shared.isCurrent(first)
+        let secondIsCurrent = await ReminderGate.shared.isCurrent(second)
+        XCTAssertFalse(firstIsCurrent)
+        XCTAssertTrue(secondIsCurrent)
+    }
+
     func testAfterSixTheNextReminderIsTomorrow() {
         let evening = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 18, minute: 0))!
         let planned = EveningReminder.plan(now: evening, steps: 4_000, goal: 10_000, calendar: calendar)

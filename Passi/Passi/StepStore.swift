@@ -40,6 +40,7 @@ final class StepStore: ObservableObject {
     private var liveUpdatesStart: Date?
     private var dayBoundaryObservers: [NSObjectProtocol] = []
     private var usingDemo = false
+    private var reminderGeneration = 0
 
     private let requestedKey = "passi.didRequestAccess"
     private let healthRequestedKey = "stride.didRequestHealth"
@@ -76,6 +77,7 @@ final class StepStore: ObservableObject {
             // Installs updated from Passi already answered the motion prompt but were never asked about Health.
             await requestHealthIfNeeded()
             await refreshAuthorizationAndData()
+            await askForNotificationsIfNeeded()
         }
     }
 
@@ -113,7 +115,15 @@ final class StepStore: ObservableObject {
         updateGoal(newGoal)
         defaults.set(true, forKey: introKey)
         needsIntro = false
-        _ = await EveningReminder.requestAuthorization()
+        await askForNotificationsIfNeeded()
+    }
+
+    /// The intro asks once. If that prompt is interrupted, a later launch asks again while permission is still undetermined.
+    func askForNotificationsIfNeeded() async {
+        guard !needsIntro, !usingDemo else { return }
+        if await EveningReminder.authorizationStatus() == .notDetermined {
+            _ = await EveningReminder.requestAuthorization()
+        }
         syncReminder()
     }
 
@@ -296,7 +306,9 @@ final class StepStore: ObservableObject {
         guard !needsIntro, !usingDemo else { return }
         let steps = steps
         let goal = goal
-        Task { await EveningReminder.sync(steps: steps, goal: goal, calendar: calendar) }
+        reminderGeneration += 1
+        let generation = reminderGeneration
+        Task { await EveningReminder.sync(steps: steps, goal: goal, generation: generation, calendar: calendar) }
     }
 
     /// Live steps can reach the goal between full reloads. Cancel or refresh today's reminder immediately.
@@ -304,7 +316,9 @@ final class StepStore: ObservableObject {
         guard !needsIntro, !usingDemo else { return }
         let steps = steps
         let goal = goal
-        Task { await EveningReminder.syncToday(steps: steps, goal: goal, calendar: calendar) }
+        reminderGeneration += 1
+        let generation = reminderGeneration
+        Task { await EveningReminder.syncToday(steps: steps, goal: goal, generation: generation, calendar: calendar) }
     }
 
     private func evaluateAchievements() {
