@@ -30,6 +30,8 @@ final class StepStore: ObservableObject {
     private let health = HealthSteps()
     private var healthQuery: HKObserverQuery?
     private var loadGeneration = 0
+    /// The day the published totals belong to, so a missed midnight notification cannot carry them over.
+    private var totalsDay: Date?
     private let defaults: UserDefaults
     private let calendar: Calendar
     private var refreshTask: Task<Void, Never>?
@@ -156,6 +158,7 @@ final class StepStore: ObservableObject {
         // Several refreshes can overlap; only the newest one may publish its results.
         loadGeneration += 1
         let generation = loadGeneration
+        resetTotalsIfDayChanged(start)
         let sample = await queryPedometer(from: start, to: Date())
         async let healthToday = healthSteps(days: 1)
         async let healthDistance = health.dailyTotals(.distanceWalkingRunning, unit: .meter(), days: 1, calendar: calendar)
@@ -250,6 +253,7 @@ final class StepStore: ObservableObject {
 
     private func applyLivePedometer(_ sample: PedometerSample, since start: Date) {
         guard access == .ready, start == calendar.startOfDay(for: Date()) else { return }
+        resetTotalsIfDayChanged(start)
         steps = max(sample.steps, usesHealth ? steps : 0)
         if let distance = sample.distance, distance > (distanceMeters ?? 0) {
             distanceMeters = distance
@@ -297,6 +301,14 @@ final class StepStore: ObservableObject {
                 }
             }
         }
+    }
+
+    private func resetTotalsIfDayChanged(_ start: Date) {
+        guard totalsDay != start else { return }
+        totalsDay = start
+        steps = 0
+        distanceMeters = nil
+        floors = nil
     }
 
     private func evaluateCelebration() {
