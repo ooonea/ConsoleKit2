@@ -6,6 +6,7 @@ struct HomeView: View {
     @State private var showGoal = false
     @State private var showAchievements = false
     @State private var showHistory = false
+    @State private var selectedDay: DaySteps?
 
     private var progress: Double {
         Formatting.progress(steps: store.steps, goal: store.goal)
@@ -26,7 +27,6 @@ struct HomeView: View {
                         metrics
                         weekStrip
                             .padding(.top, 22)
-                            .onTapGesture { showHistory = true }
                         historyButton
                             .padding(.top, 12)
                         achievementsButton
@@ -53,6 +53,9 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showHistory) {
             HistoryView()
+        }
+        .sheet(item: $selectedDay) { day in
+            DayView(day: day)
         }
         // One haptic per update: reaching the goal often unlocks an achievement in the same refresh.
         .sensoryFeedback(.success, trigger: store.celebrationCount + store.achievementUnlockCount)
@@ -211,15 +214,20 @@ struct HomeView: View {
                 .textCase(.uppercase)
             HStack(alignment: .bottom, spacing: 10) {
                 ForEach(store.week) { day in
-                    VStack(spacing: 8) {
-                        Capsule()
-                            .fill(Calendar.current.isDateInToday(day.date) ? Theme.accent : Theme.ink.opacity(0.18))
-                            .frame(height: barHeight(steps: day.steps, peak: peak))
-                        Text(Formatting.weekdayLetter(for: day.date))
-                            .font(.system(.caption2, design: .rounded).weight(.semibold))
-                            .foregroundStyle(Calendar.current.isDateInToday(day.date) ? Theme.ink : Theme.muted)
+                    Button {
+                        selectedDay = day
+                    } label: {
+                        VStack(spacing: 8) {
+                            Capsule()
+                                .fill(Calendar.current.isDateInToday(day.date) ? Theme.accent : Theme.ink.opacity(0.18))
+                                .frame(height: barHeight(steps: day.steps, peak: peak))
+                            Text(Formatting.weekdayLetter(for: day.date))
+                                .font(.system(.caption2, design: .rounded).weight(.semibold))
+                                .foregroundStyle(Calendar.current.isDateInToday(day.date) ? Theme.ink : Theme.muted)
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.plain)
                     .accessibilityLabel("\(Formatting.dayTitle(for: day.date)), \(Formatting.steps(day.steps)) \(Copy.steps)")
                 }
             }
