@@ -17,11 +17,15 @@ struct PassiApp: App {
                 .environmentObject(store)
                 .environmentObject(accent)
                 .environmentObject(appearance)
-                .preferredColorScheme(appearance.colorScheme)
                 .tint(accent.color)
                 .task { store.start() }
+                .onAppear { appearance.applyToWindows() }
+                .onChange(of: appearance.id) { _, _ in
+                    appearance.applyToWindows()
+                }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {
+                        appearance.applyToWindows()
                         Task {
                             await store.refresh()
                             await store.askForNotificationsIfNeeded()

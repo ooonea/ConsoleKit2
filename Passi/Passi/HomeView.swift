@@ -3,7 +3,6 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var store: StepStore
     @EnvironmentObject private var accent: AccentStore
-    @EnvironmentObject private var appearance: AppearanceStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showGoal = false
     @State private var showAchievements = false
@@ -49,19 +48,15 @@ struct HomeView: View {
             }
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
-            .preferredColorScheme(appearance.colorScheme)
         }
         .sheet(isPresented: $showAchievements) {
             AchievementsView()
-                .preferredColorScheme(appearance.colorScheme)
         }
         .sheet(isPresented: $showHistory) {
             HistoryView()
-                .preferredColorScheme(appearance.colorScheme)
         }
         .sheet(item: $selectedDay) { day in
             DayView(day: day)
-                .preferredColorScheme(appearance.colorScheme)
         }
         // One haptic per update: reaching the goal often unlocks an achievement in the same refresh.
         .sensoryFeedback(.success, trigger: store.celebrationCount + store.achievementUnlockCount)

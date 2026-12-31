@@ -37,9 +37,9 @@ final class AppearanceTests: XCTestCase {
         XCTAssertEqual(AppearanceMemory.load(defaults: defaults), .auto)
     }
 
-    func testLightAndOLEDForceASchemeAndAutoDoesNot() {
-        XCTAssertEqual(AppearanceID.light.colorScheme, .light)
-        XCTAssertEqual(AppearanceID.oled.colorScheme, .dark)
-        XCTAssertNil(AppearanceID.auto.colorScheme)
+    func testLightAndOLEDForceAStyleAndAutoClearsTheOverride() {
+        XCTAssertEqual(AppearanceID.light.interfaceStyle, .light)
+        XCTAssertEqual(AppearanceID.oled.interfaceStyle, .dark)
+        XCTAssertEqual(AppearanceID.auto.interfaceStyle, .unspecified)
     }
 }

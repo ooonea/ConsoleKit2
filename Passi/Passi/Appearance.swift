@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Light keeps the current paper look. OLED is true black. Auto follows the iPhone.
 enum AppearanceID: String, CaseIterable, Identifiable {
@@ -24,12 +25,27 @@ enum AppearanceID: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Forced scheme for Light and OLED. Auto leaves the system appearance alone.
-    var colorScheme: ColorScheme? {
+    /// Window override. Auto uses unspecified so the iPhone appearance comes back
+    /// even after Light or OLED had forced a scheme.
+    var interfaceStyle: UIUserInterfaceStyle {
         switch self {
         case .light: .light
         case .oled: .dark
-        case .auto: nil
+        case .auto: .unspecified
+        }
+    }
+}
+
+/// Applies the chosen appearance on every window, including sheets.
+enum AppearanceWindow {
+    @MainActor
+    static func apply(_ id: AppearanceID) {
+        let style = id.interfaceStyle
+        for scene in UIApplication.shared.connectedScenes {
+            guard let windowScene = scene as? UIWindowScene else { continue }
+            for window in windowScene.windows {
+                window.overrideUserInterfaceStyle = style
+            }
         }
     }
 }
@@ -56,15 +72,19 @@ final class AppearanceStore: ObservableObject {
     @Published private(set) var id: AppearanceID
     private let defaults: UserDefaults
 
-    var colorScheme: ColorScheme? { id.colorScheme }
-
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         self.id = AppearanceMemory.load(defaults: defaults)
+        AppearanceWindow.apply(self.id)
     }
 
     func select(_ id: AppearanceID) {
         self.id = id
         AppearanceMemory.save(id, defaults: defaults)
+        AppearanceWindow.apply(id)
+    }
+
+    func applyToWindows() {
+        AppearanceWindow.apply(id)
     }
 }
