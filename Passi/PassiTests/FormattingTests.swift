@@ -31,9 +31,10 @@ final class FormattingTests: XCTestCase {
     }
 
     func testHomeDateUsesTheLocaleShortWeekdayAndMonth() {
+        // homeDayTitle formats with the device calendar and time zone, so the sample day must use that same zone.
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "Europe/Rome")!
-        let day = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31))!
+        calendar.timeZone = .current
+        let day = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 12))!
 
         let italian = Formatting.homeDayTitle(for: day, locale: Locale(identifier: "it_IT"))
         XCTAssertFalse(italian.localizedCaseInsensitiveContains("giovedì"))
