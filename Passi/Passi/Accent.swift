@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import WidgetKit
 
 /// A short palette. The first color is the original Stride terracotta.
 enum AccentID: String, CaseIterable, Identifiable {
@@ -56,6 +57,14 @@ enum AccentMemory {
     static func save(_ id: AccentID, defaults: UserDefaults = .standard) {
         defaults.set(id.rawValue, forKey: key)
     }
+
+    /// The widget can read the accent only when the App Store build has the shared group.
+    /// The SideInstaller build has no App Group, so this write is skipped there.
+    static func shareWithWidget(_ id: AccentID) {
+        guard let group = UserDefaults(suiteName: WidgetSnapshot.appGroup) else { return }
+        group.set(id.rawValue, forKey: key)
+        WidgetCenter.shared.reloadTimelines(ofKind: "StrideSteps")
+    }
 }
 
 @MainActor
@@ -68,11 +77,13 @@ final class AccentStore: ObservableObject {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         self.id = AccentMemory.load(defaults: defaults)
+        AccentMemory.shareWithWidget(self.id)
     }
 
     func select(_ id: AccentID) {
         self.id = id
         AccentMemory.save(id, defaults: defaults)
+        AccentMemory.shareWithWidget(id)
     }
 }
 
