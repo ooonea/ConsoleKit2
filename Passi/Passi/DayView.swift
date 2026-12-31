@@ -1,29 +1,41 @@
 import SwiftUI
+import UIKit
 
 /// One day from the week strip. History stays a separate screen for the last 30 days.
 struct DayView: View {
     @EnvironmentObject private var store: StepStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     let day: DaySteps
     @State private var distanceMeters: Double?
     @State private var floors: Int?
     @State private var loadedSteps: Int?
+    @State private var heldSteps: Int?
+    @State private var heldDistance: Double?
+    @State private var heldFloors: Int?
+    @State private var now = Date()
 
     private var isToday: Bool {
-        Calendar.current.isDateInToday(day.date)
+        Calendar.current.isDate(day.date, inSameDayAs: now)
     }
 
     private var steps: Int {
         if isToday { return store.steps }
-        return max(day.steps, loadedSteps ?? 0)
+        return max(day.steps, loadedSteps ?? heldSteps ?? 0)
     }
 
     private var shownDistance: Double? {
-        isToday ? store.distanceMeters : distanceMeters
+        isToday ? store.distanceMeters : (distanceMeters ?? heldDistance)
     }
 
     private var shownFloors: Int? {
-        isToday ? store.floors : floors
+        isToday ? store.floors : (floors ?? heldFloors)
+    }
+
+    private var reloadID: String {
+        let dayStamp = GoalStore.dayStamp(for: day.date)
+        let nowStamp = GoalStore.dayStamp(for: now)
+        return "\(dayStamp)-\(nowStamp)"
     }
 
     var body: some View {
@@ -66,12 +78,42 @@ struct DayView: View {
                 }
             }
         }
-        .task(id: day.date) {
-            guard !isToday else { return }
+        .task(id: reloadID) {
+            let current = Date()
+            now = current
+            if Calendar.current.isDate(day.date, inSameDayAs: current) {
+                holdLiveValues()
+                return
+            }
             let detail = await store.detail(for: day)
             loadedSteps = detail.steps
             distanceMeters = detail.distanceMeters
             floors = detail.floors
+        }
+        .onChange(of: store.steps) { _, _ in
+            if isToday { holdLiveValues() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { now = Date() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            now = Date()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            now = Date()
+        }
+    }
+
+    private func holdLiveValues() {
+        // Midnight clears today's totals. Keep the finished day's last values until its detail loads.
+        if store.steps >= (heldSteps ?? 0) {
+            heldSteps = store.steps
+        }
+        if let distance = store.distanceMeters, distance >= (heldDistance ?? 0) {
+            heldDistance = distance
+        }
+        if let floors = store.floors, floors >= (heldFloors ?? 0) {
+            heldFloors = floors
         }
     }
 

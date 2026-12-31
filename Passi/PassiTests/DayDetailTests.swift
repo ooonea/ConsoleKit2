@@ -9,6 +9,17 @@ final class DayDetailTests: XCTestCase {
         XCTAssertEqual(DayDetail.steps(strip: 8_000, motion: 3_000, health: 9_500), 9_500)
     }
 
+    func testOpenTodayReloadsAfterMidnight() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Rome")!
+        let day = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 21))!
+        let beforeMidnight = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 23, minute: 50))!
+        let afterMidnight = calendar.date(from: DateComponents(year: 2027, month: 1, day: 1, hour: 0, minute: 5))!
+        XCTAssertFalse(DayDetail.needsReload(day: day, openedAsToday: true, now: beforeMidnight, calendar: calendar))
+        XCTAssertTrue(DayDetail.needsReload(day: day, openedAsToday: true, now: afterMidnight, calendar: calendar))
+        XCTAssertFalse(DayDetail.needsReload(day: day, openedAsToday: false, now: afterMidnight, calendar: calendar))
+    }
+
     func testWeekDaysStaySeparateFromTheHistoryScreen() {
         let calendar = Calendar(identifier: .gregorian)
         let today = calendar.startOfDay(for: Date())
