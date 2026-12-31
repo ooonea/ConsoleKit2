@@ -66,6 +66,30 @@ final class EveningReminderTests: XCTestCase {
         XCTAssertTrue(EveningReminder.canSchedule(accessReady: true, stepsKnown: true))
     }
 
+    func testNotificationPromptWaitsUntilAccessAndTodaysStepsAreReady() {
+        XCTAssertFalse(EveningReminder.shouldAskForNotifications(introFinished: false, accessReady: true, stepsKnown: true))
+        XCTAssertFalse(EveningReminder.shouldAskForNotifications(introFinished: true, accessReady: false, stepsKnown: false))
+        XCTAssertFalse(EveningReminder.shouldAskForNotifications(introFinished: true, accessReady: true, stepsKnown: false))
+        XCTAssertTrue(EveningReminder.shouldAskForNotifications(introFinished: true, accessReady: true, stepsKnown: true))
+    }
+
+    func testRewriteAfterSixKeepsTodaysPendingReminderWhileStepsAreMissing() {
+        let evening = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 18, minute: 5))!
+        let todayID = EveningReminder.identifier(for: evening, calendar: calendar)
+        let planned = EveningReminder.plan(now: evening, steps: 4_000, goal: 10_000, calendar: calendar)
+        XCTAssertFalse(planned.contains { $0.id == todayID })
+
+        let kept = EveningReminder.identifiersToKeep(now: evening, steps: 4_000, goal: 10_000, pending: [todayID], calendar: calendar)
+        XCTAssertTrue(kept.contains(todayID))
+        XCTAssertTrue(Set(planned.map(\.id)).isSubset(of: kept))
+
+        let reached = EveningReminder.identifiersToKeep(now: evening, steps: 10_000, goal: 10_000, pending: [todayID], calendar: calendar)
+        XCTAssertFalse(reached.contains(todayID))
+
+        let alreadyFired = EveningReminder.identifiersToKeep(now: evening, steps: 4_000, goal: 10_000, pending: [], calendar: calendar)
+        XCTAssertFalse(alreadyFired.contains(todayID))
+    }
+
     func testAFullScheduleKeepsLaterEveningsAfterATodayUpdate() {
         let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 17, minute: 40))!
         let planned = EveningReminder.plan(now: now, steps: 10_000, goal: 10_000, calendar: calendar)

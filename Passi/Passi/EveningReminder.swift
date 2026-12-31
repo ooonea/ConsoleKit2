@@ -87,6 +87,24 @@ enum EveningReminder {
         accessReady && stepsKnown
     }
 
+    /// The notification prompt waits until the intro is finished, access is ready, and today's steps are loaded.
+    /// Asking earlier skips the prompt, and nothing asks again after motion access is granted.
+    static func shouldAskForNotifications(introFinished: Bool, accessReady: Bool, stepsKnown: Bool) -> Bool {
+        introFinished && canSchedule(accessReady: accessReady, stepsKnown: stepsKnown)
+    }
+
+    /// A schedule rewrite must not drop today's reminder after 18:00 while it is still pending and steps are missing.
+    /// The plan omits today once 18:00 has passed, so the pending identifier has to be kept separately.
+    static func identifiersToKeep(now: Date, steps: Int, goal: Int, pending: [String], calendar: Calendar = .current) -> Set<String> {
+        var kept = Set(plan(now: now, steps: steps, goal: goal, calendar: calendar).map(\.id))
+        guard let fire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: now) else { return kept }
+        let todayID = identifier(for: now, calendar: calendar)
+        if now >= fire, pending.contains(todayID), shouldSend(steps: steps, goal: goal) {
+            kept.insert(todayID)
+        }
+        return kept
+    }
+
     static func requestAuthorization() async -> Bool {
         let center = UNUserNotificationCenter.current()
         return (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
@@ -151,11 +169,11 @@ enum EveningReminder {
 
         remember(steps: steps, on: now, calendar: calendar, defaults: defaults)
         let planned = plan(now: now, steps: steps, goal: goal, calendar: calendar)
-        let wanted = Set(planned.map(\.id))
         let pending = await center.pendingNotificationRequests()
         guard ReminderClock.shared.isCurrent(generation) else { return }
+        let kept = identifiersToKeep(now: now, steps: steps, goal: goal, pending: pending.map(\.identifier), calendar: calendar)
         let stale = pending.map(\.identifier).filter { id in
-            (id.hasPrefix(notificationPrefix) || id == "stride.evening") && !wanted.contains(id)
+            (id.hasPrefix(notificationPrefix) || id == "stride.evening") && !kept.contains(id)
         }
         if !stale.isEmpty {
             center.removePendingNotificationRequests(withIdentifiers: stale)

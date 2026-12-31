@@ -41,6 +41,7 @@ final class StepStore: ObservableObject {
     private var dayBoundaryObservers: [NSObjectProtocol] = []
     private var usingDemo = false
     private var stepsKnown = false
+    private var notificationPromptInFlight = false
 
     private let requestedKey = "passi.didRequestAccess"
     private let healthRequestedKey = "stride.didRequestHealth"
@@ -93,6 +94,7 @@ final class StepStore: ObservableObject {
         await requestHealthIfNeeded()
         await primePedometerPermission()
         await refreshAuthorizationAndData()
+        await askForNotificationsIfNeeded()
     }
 
     func refresh() async {
@@ -118,9 +120,13 @@ final class StepStore: ObservableObject {
         await askForNotificationsIfNeeded()
     }
 
-    /// The intro asks once. If that prompt is interrupted, a later launch asks again while permission is still undetermined.
+    /// Ask only after the intro is finished, access is ready, and today's steps are loaded.
+    /// A first launch can finish the intro before motion access, so the prompt is asked again once those are ready.
     func askForNotificationsIfNeeded() async {
-        guard EveningReminder.canSchedule(accessReady: access == .ready, stepsKnown: stepsKnown), !needsIntro, !usingDemo else { return }
+        guard EveningReminder.shouldAskForNotifications(introFinished: !needsIntro, accessReady: access == .ready, stepsKnown: stepsKnown), !usingDemo else { return }
+        guard !notificationPromptInFlight else { return }
+        notificationPromptInFlight = true
+        defer { notificationPromptInFlight = false }
         if await EveningReminder.authorizationStatus() == .notDetermined {
             _ = await EveningReminder.requestAuthorization()
         }
@@ -214,7 +220,8 @@ final class StepStore: ObservableObject {
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
         evaluateCelebration()
         evaluateAchievements()
-        syncReminder()
+        // Steps are known only now. Ask here so a prompt skipped before access is not lost.
+        await askForNotificationsIfNeeded()
     }
 
     /// Daily steps for the last 30 days: the higher of Health and the motion sensor for each day.
