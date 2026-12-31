@@ -40,7 +40,7 @@ enum EveningReminder {
     }
 
     /// Today is included only before 18:00 and only while the goal is still open.
-    /// The following days are always included, with no step count, so the reminder does not depend on the app opening again.
+    /// Every scheduled body stays without a step count. The live count is filled in only when the notice is shown.
     static func plan(now: Date, steps: Int, goal: Int, calendar: Calendar = .current, days: Int = horizonDays) -> [Planned] {
         var planned: [Planned] = []
         let start = calendar.startOfDay(for: now)
@@ -49,10 +49,8 @@ enum EveningReminder {
                   let fire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day) else { continue }
             if offset == 0 {
                 guard now < fire, shouldSend(steps: steps, goal: goal) else { continue }
-                planned.append(Planned(id: identifier(for: day, calendar: calendar), fire: fire, remaining: remaining(steps: steps, goal: goal)))
-            } else {
-                planned.append(Planned(id: identifier(for: day, calendar: calendar), fire: fire, remaining: nil))
             }
+            planned.append(Planned(id: identifier(for: day, calendar: calendar), fire: fire, remaining: nil))
         }
         return planned
     }
@@ -150,9 +148,22 @@ enum EveningReminder {
         let healthRaw = await HealthSteps().dailyTotals(.stepCount, unit: .count(), days: 1, calendar: calendar)?.last?.steps
         let previous = storedSteps(on: start, calendar: calendar)
         guard ReminderClock.shared.current() == startedAt else { return }
+        let live = StrideNotice.liveSteps(motion: motion, health: healthRaw)
+        let goal = GoalStore.load()
+        if Date() >= (calendar.date(bySettingHour: hour, minute: 0, second: 0, of: Date()) ?? Date()) {
+            await StrideNotice.deliverEvening(liveSteps: live, goal: goal, calendar: calendar)
+        }
         guard let steps = refreshedSteps(motion: motion, health: healthRaw, previous: previous) else { return }
         let generation = ReminderClock.shared.next()
-        await sync(steps: steps, goal: GoalStore.load(), generation: generation, calendar: calendar)
+        await sync(steps: steps, goal: goal, generation: generation, calendar: calendar)
+    }
+
+    /// Fresh motion or Health reading. Nil when neither sensor answered. A saved count is not a live reading.
+    static func readLiveSteps(calendar: Calendar = .current) async -> Int? {
+        let start = calendar.startOfDay(for: Date())
+        let motion = await PedometerQuery.steps(from: start, to: Date())
+        let healthRaw = await HealthSteps().dailyTotals(.stepCount, unit: .count(), days: 1, calendar: calendar)?.last?.steps
+        return StrideNotice.liveSteps(motion: motion, health: healthRaw)
     }
 
     static func storedSteps(on day: Date, calendar: Calendar = .current, defaults: UserDefaults = .standard) -> Int? {
@@ -184,19 +195,21 @@ enum EveningReminder {
             let content = UNMutableNotificationContent()
             content.title = "Stride"
             content.sound = .default
-            if let left = item.remaining {
-                content.body = Copy.reminderBody(Formatting.steps(left))
-            } else {
-                content.body = Copy.reminderSoon
-            }
+            // Never store a remaining count. Walking after this write would make that number stale by 18:00.
+            content.body = Copy.reminderSoon
+            content.userInfo = [StrideNotice.kindKey: StrideNotice.Kind.evening.rawValue]
             let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: item.fire)
             let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
             let request = UNNotificationRequest(identifier: item.id, content: content, trigger: trigger)
             try? await center.add(request)
         }
-        if let next = planned.first?.fire {
-            scheduleRefresh(before: next)
+        if !shouldSend(steps: steps, goal: goal) {
+            let todayID = identifier(for: now, calendar: calendar)
+            let liveID = StrideNotice.eveningLiveID(for: now, calendar: calendar)
+            center.removePendingNotificationRequests(withIdentifiers: [todayID, liveID])
+            center.removeDeliveredNotifications(withIdentifiers: [todayID, liveID])
         }
+        scheduleRefresh(around: now, planned: planned, calendar: calendar)
     }
 
     private static func remember(steps: Int, on date: Date, calendar: Calendar, defaults: UserDefaults) {
@@ -204,9 +217,15 @@ enum EveningReminder {
         defaults.set(GoalStore.dayStamp(for: date, calendar: calendar), forKey: lastStepsDayKey)
     }
 
-    private static func scheduleRefresh(before fire: Date) {
+    private static func scheduleRefresh(around now: Date, planned: [Planned], calendar: Calendar) {
         let request = BGAppRefreshTaskRequest(identifier: refreshID)
-        request.earliestBeginDate = fire.addingTimeInterval(-30 * 60)
+        if let todayFire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: now), now < todayFire {
+            request.earliestBeginDate = todayFire
+        } else if let next = planned.first?.fire {
+            request.earliestBeginDate = next.addingTimeInterval(-30 * 60)
+        } else {
+            return
+        }
         try? BGTaskScheduler.shared.submit(request)
     }
 }

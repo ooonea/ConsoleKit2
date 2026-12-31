@@ -21,7 +21,7 @@ final class EveningReminderTests: XCTestCase {
         let planned = EveningReminder.plan(now: now, steps: 4_000, goal: 10_000, calendar: calendar)
 
         XCTAssertEqual(planned.count, EveningReminder.horizonDays)
-        XCTAssertEqual(planned.first?.remaining, 6_000)
+        XCTAssertNil(planned.first?.remaining)
         XCTAssertEqual(calendar.component(.day, from: planned[0].fire), 31)
         XCTAssertEqual(calendar.component(.hour, from: planned[0].fire), 18)
         XCTAssertNil(planned[1].remaining)

@@ -37,10 +37,16 @@ enum Copy {
     static var introBody: String { String(localized: "introBody", defaultValue: "Choose how many steps you want to walk.") }
     static var introContinue: String { String(localized: "introContinue", defaultValue: "Continue") }
     static func reminderBody(_ steps: String) -> String {
-        fill(String(localized: "reminderBody", defaultValue: "%@ steps left to reach your goal."), steps)
+        fill(String(localized: "reminderBody", defaultValue: "🚶 %@ steps left to reach your goal."), steps)
     }
     static var reminderSoon: String {
-        String(localized: "reminderSoon", defaultValue: "Open Stride to see how many steps are left.")
+        String(localized: "reminderSoon", defaultValue: "🚶 Open Stride to see how many steps are left.")
+    }
+    static var goalNotice: String {
+        String(localized: "goalNotice", defaultValue: "🎉 Daily goal reached.")
+    }
+    static func badgeNotice(_ name: String) -> String {
+        fill(String(localized: "badgeNotice", defaultValue: "🏅 New badge: %@"), name)
     }
     static var allowTitle: String { String(localized: "allowTitle", defaultValue: "Your steps,\nat a glance.") }
     static var allowBody: String {

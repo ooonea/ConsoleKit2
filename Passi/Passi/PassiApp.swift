@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct PassiApp: App {
+    @UIApplicationDelegateAdaptor(StrideAppDelegate.self) private var appDelegate
     @StateObject private var store = StepStore()
     @StateObject private var accent = AccentStore()
     @StateObject private var appearance = AppearanceStore()
@@ -18,7 +19,14 @@ struct PassiApp: App {
                 .environmentObject(accent)
                 .environmentObject(appearance)
                 .tint(accent.color)
-                .task { store.start() }
+                .task {
+                    store.start()
+                    #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("-StridePreviewNotices") {
+                        await StrideNotice.previewForScreenshots()
+                    }
+                    #endif
+                }
                 .onAppear { appearance.applyToWindows() }
                 .onChange(of: appearance.id) { _, _ in
                     appearance.applyToWindows()

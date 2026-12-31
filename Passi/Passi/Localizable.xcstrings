@@ -4852,91 +4852,91 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ steps left to reach your goal."
+            "value": "🚶 %@ steps left to reach your goal."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تبقّى %@ خطوة للوصول إلى هدفك."
+            "value": "🚶 تبقّى %@ خطوة للوصول إلى هدفك."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noch %@ Schritte bis zu deinem Ziel."
+            "value": "🚶 Noch %@ Schritte bis zu deinem Ziel."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faltan %@ pasos para tu objetivo."
+            "value": "🚶 Faltan %@ pasos para tu objetivo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il reste %@ pas pour atteindre ton objectif."
+            "value": "🚶 Il reste %@ pas pour atteindre ton objectif."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "लक्ष्य तक %@ कदम बाकी हैं।"
+            "value": "🚶 लक्ष्य तक %@ कदम बाकी हैं।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mancano %@ passi all'obiettivo."
+            "value": "🚶 Mancano %@ passi all'obiettivo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "目標まであと%@歩です。"
+            "value": "🚶 目標まであと%@歩です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "목표까지 %@걸음 남았습니다."
+            "value": "🚶 목표까지 %@걸음 남았습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nog %@ stappen tot je doel."
+            "value": "🚶 Nog %@ stappen tot je doel."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do celu zostało %@ kroków."
+            "value": "🚶 Do celu zostało %@ kroków."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faltam %@ passos para a sua meta."
+            "value": "🚶 Faltam %@ passos para a sua meta."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "До цели осталось %@ шагов."
+            "value": "🚶 До цели осталось %@ шагов."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hedefe %@ adım kaldı."
+            "value": "🚶 Hedefe %@ adım kaldı."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "距离目标还差 %@ 步。"
+            "value": "🚶 距离目标还差 %@ 步。"
           }
         }
       }
@@ -4947,91 +4947,91 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Stride to see how many steps are left."
+            "value": "🚶 Open Stride to see how many steps are left."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "افتح Stride لمعرفة الخطوات المتبقية."
+            "value": "🚶 افتح Stride لمعرفة الخطوات المتبقية."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Stride, um zu sehen, wie viele Schritte noch fehlen."
+            "value": "🚶 Öffne Stride, um zu sehen, wie viele Schritte noch fehlen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Stride para ver cuántos pasos faltan."
+            "value": "🚶 Abre Stride para ver cuántos pasos faltan."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvre Stride pour voir combien de pas il reste."
+            "value": "🚶 Ouvre Stride pour voir combien de pas il reste."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "बाकी कदम देखने के लिए Stride खोलें।"
+            "value": "🚶 बाकी कदम देखने के लिए Stride खोलें।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri Stride per vedere quanti passi mancano."
+            "value": "🚶 Apri Stride per vedere quanti passi mancano."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Strideを開いて、残りの歩数を確認してください。"
+            "value": "🚶 Strideを開いて、残りの歩数を確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stride를 열어 남은 걸음 수를 확인하세요."
+            "value": "🚶 Stride를 열어 남은 걸음 수를 확인하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Stride om te zien hoeveel stappen er nog over zijn."
+            "value": "🚶 Open Stride om te zien hoeveel stappen er nog over zijn."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz Stride, aby zobaczyć, ile kroków zostało."
+            "value": "🚶 Otwórz Stride, aby zobaczyć, ile kroków zostało."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra o Stride para ver quantos passos faltam."
+            "value": "🚶 Abra o Stride para ver quantos passos faltam."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Stride, чтобы увидеть, сколько шагов осталось."
+            "value": "🚶 Откройте Stride, чтобы увидеть, сколько шагов осталось."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kalan adımları görmek için Stride’ı aç."
+            "value": "🚶 Kalan adımları görmek için Stride’ı aç."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Stride，查看还差多少步。"
+            "value": "🚶 打开 Stride，查看还差多少步。"
           }
         }
       }
@@ -6267,6 +6267,196 @@
           "stringUnit": {
             "state": "translated",
             "value": "轻点以更改外观"
+          }
+        }
+      }
+    },
+    "goalNotice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Daily goal reached."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 تم بلوغ هدف اليوم."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Tagesziel erreicht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Objetivo diario alcanzado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Objectif du jour atteint."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 आज का लक्ष्य पूरा हुआ।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Obiettivo giornaliero raggiunto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 今日の目標を達成しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 오늘 목표를 달성했습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Dagdoel gehaald."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Dzienny cel osiągnięty."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Meta diária alcançada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Дневная цель достигнута."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Günlük hedefe ulaşıldı."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 今日目标已达成。"
+          }
+        }
+      }
+    },
+    "badgeNotice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 New badge: %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 شارة جديدة: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Neues Abzeichen: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Nueva insignia: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Nouveau badge : %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 नया बैज: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Nuovo traguardo: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 新しいバッジ: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 새 배지: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Nieuwe badge: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Nowa odznaka: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Nova conquista: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Новый значок: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 Yeni rozet: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏅 新徽章：%@"
           }
         }
       }
