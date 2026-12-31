@@ -67,10 +67,24 @@ enum EveningReminder {
         return .cancel
     }
 
-    /// A failed read is not zero steps. Nil means the existing reminder must stay as it is.
+    /// A failed read is not zero steps. Health 0 is not a reading when the motion query failed.
+    /// Nil means the existing reminder must stay as it is.
     static func refreshedSteps(motion: Int?, health: Int?, previous: Int?) -> Int? {
-        let readings = [motion, health, previous].compactMap { $0 }
+        let healthReading: Int?
+        if let health, health > 0 {
+            healthReading = health
+        } else if motion != nil {
+            healthReading = health
+        } else {
+            healthReading = nil
+        }
+        let readings = [motion, healthReading, previous].compactMap { $0 }
         return readings.max()
+    }
+
+    /// Scheduling waits until access is ready and today's steps have been loaded.
+    static func canSchedule(accessReady: Bool, stepsKnown: Bool) -> Bool {
+        accessReady && stepsKnown
     }
 
     static func requestAuthorization() async -> Bool {
@@ -82,17 +96,13 @@ enum EveningReminder {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
     }
 
+    static func nextGeneration() -> Int {
+        ReminderClock.shared.next()
+    }
+
     static func sync(steps: Int, goal: Int, generation: Int, now: Date = Date(), calendar: Calendar = .current, defaults: UserDefaults = .standard) async {
         await ReminderGate.shared.run(generation: generation) {
             await writeSchedule(steps: steps, goal: goal, generation: generation, now: now, calendar: calendar, defaults: defaults)
-        }
-    }
-
-    /// Updates or cancels only today's reminder. Later days stay scheduled.
-    /// The pending request is not removed until the decision says it should go.
-    static func syncToday(steps: Int, goal: Int, generation: Int, now: Date = Date(), calendar: Calendar = .current, defaults: UserDefaults = .standard) async {
-        await ReminderGate.shared.run(generation: generation) {
-            await writeToday(steps: steps, goal: goal, generation: generation, now: now, calendar: calendar, defaults: defaults)
         }
     }
 
@@ -102,25 +112,28 @@ enum EveningReminder {
                 task.setTaskCompleted(success: false)
                 return
             }
+            let completion = TaskCompletion(refresh)
             let work = Task {
                 await refreshFromSensors()
-                refresh.setTaskCompleted(success: !Task.isCancelled)
+                completion.finish(success: !Task.isCancelled)
             }
             refresh.expirationHandler = {
                 work.cancel()
-                refresh.setTaskCompleted(success: false)
+                completion.finish(success: false)
             }
         }
     }
 
     static func refreshFromSensors() async {
+        let startedAt = ReminderClock.shared.current()
         let calendar = Calendar.current
         let start = calendar.startOfDay(for: Date())
         let motion = await PedometerQuery.steps(from: start, to: Date())
-        let health = await HealthSteps().dailyTotals(.stepCount, unit: .count(), days: 1, calendar: calendar)?.last?.steps
+        let healthRaw = await HealthSteps().dailyTotals(.stepCount, unit: .count(), days: 1, calendar: calendar)?.last?.steps
         let previous = storedSteps(on: start, calendar: calendar)
-        guard let steps = refreshedSteps(motion: motion, health: health, previous: previous) else { return }
-        let generation = await ReminderGate.shared.nextGeneration()
+        guard ReminderClock.shared.current() == startedAt else { return }
+        guard let steps = refreshedSteps(motion: motion, health: healthRaw, previous: previous) else { return }
+        let generation = ReminderClock.shared.next()
         await sync(steps: steps, goal: GoalStore.load(), generation: generation, calendar: calendar)
     }
 
@@ -130,26 +143,26 @@ enum EveningReminder {
     }
 
     private static func writeSchedule(steps: Int, goal: Int, generation: Int, now: Date, calendar: Calendar, defaults: UserDefaults) async {
-        guard await ReminderGate.shared.isCurrent(generation) else { return }
+        guard ReminderClock.shared.isCurrent(generation) else { return }
         let center = UNUserNotificationCenter.current()
         let settings = await center.notificationSettings()
         guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return }
-        guard await ReminderGate.shared.isCurrent(generation) else { return }
+        guard ReminderClock.shared.isCurrent(generation) else { return }
 
         remember(steps: steps, on: now, calendar: calendar, defaults: defaults)
         let planned = plan(now: now, steps: steps, goal: goal, calendar: calendar)
         let wanted = Set(planned.map(\.id))
         let pending = await center.pendingNotificationRequests()
+        guard ReminderClock.shared.isCurrent(generation) else { return }
         let stale = pending.map(\.identifier).filter { id in
             (id.hasPrefix(notificationPrefix) || id == "stride.evening") && !wanted.contains(id)
         }
-        // Remove only requests that the new plan does not include. Today's request is replaced by adding the same identifier.
         if !stale.isEmpty {
             center.removePendingNotificationRequests(withIdentifiers: stale)
         }
 
         for item in planned {
-            guard await ReminderGate.shared.isCurrent(generation) else { return }
+            guard ReminderClock.shared.isCurrent(generation) else { return }
             let content = UNMutableNotificationContent()
             content.title = "Stride"
             content.sound = .default
@@ -168,36 +181,6 @@ enum EveningReminder {
         }
     }
 
-    private static func writeToday(steps: Int, goal: Int, generation: Int, now: Date, calendar: Calendar, defaults: UserDefaults) async {
-        guard await ReminderGate.shared.isCurrent(generation) else { return }
-        let change = todayChange(now: now, steps: steps, goal: goal, calendar: calendar)
-        guard change != .leave else { return }
-
-        let center = UNUserNotificationCenter.current()
-        let settings = await center.notificationSettings()
-        guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return }
-        guard await ReminderGate.shared.isCurrent(generation) else { return }
-
-        remember(steps: steps, on: now, calendar: calendar, defaults: defaults)
-        let todayID = identifier(for: now, calendar: calendar)
-        switch change {
-        case .leave:
-            return
-        case .cancel:
-            center.removePendingNotificationRequests(withIdentifiers: [todayID])
-        case .replace(let left):
-            guard let fire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: now) else { return }
-            let content = UNMutableNotificationContent()
-            content.title = "Stride"
-            content.sound = .default
-            content.body = Copy.reminderBody(Formatting.steps(left))
-            let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
-            let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
-            let request = UNNotificationRequest(identifier: todayID, content: content, trigger: trigger)
-            try? await center.add(request)
-        }
-    }
-
     private static func remember(steps: Int, on date: Date, calendar: Calendar, defaults: UserDefaults) {
         defaults.set(steps, forKey: lastStepsKey)
         defaults.set(GoalStore.dayStamp(for: date, calendar: calendar), forKey: lastStepsDayKey)
@@ -210,29 +193,76 @@ enum EveningReminder {
     }
 }
 
-/// Serializes reminder writes and drops any update that is older than the latest request.
-actor ReminderGate {
-    static let shared = ReminderGate()
+/// One generation sequence for the app and the background refresh.
+final class ReminderClock: @unchecked Sendable {
+    static let shared = ReminderClock()
+    private let lock = NSLock()
     private var generation = 0
 
-    func nextGeneration() -> Int {
+    func next() -> Int {
+        lock.lock()
+        defer { lock.unlock() }
         generation += 1
         return generation
     }
 
-    /// Records a generation chosen before the update task starts, so a late older task cannot become current.
-    func observe(_ value: Int) {
-        if value > generation { generation = value }
+    func current() -> Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return generation
     }
 
     func isCurrent(_ value: Int) -> Bool {
-        value == generation
+        current() == value
+    }
+}
+
+/// Runs one reminder write at a time. The lock stays held across awaits, so an older write cannot finish after a newer one.
+actor ReminderGate {
+    static let shared = ReminderGate()
+    private var busy = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+
+    func run(generation: Int, _ work: () async -> Void) async {
+        await acquire()
+        defer { release() }
+        guard ReminderClock.shared.isCurrent(generation) else { return }
+        await work()
     }
 
-    func run(generation value: Int, _ work: () async -> Void) async {
-        observe(value)
-        guard value == generation else { return }
-        await work()
+    private func acquire() async {
+        if busy {
+            await withCheckedContinuation { waiters.append($0) }
+        } else {
+            busy = true
+        }
+    }
+
+    private func release() {
+        if waiters.isEmpty {
+            busy = false
+        } else {
+            waiters.removeFirst().resume()
+        }
+    }
+}
+
+/// Completes a background task once, even if expiration and the refresh finish together.
+final class TaskCompletion: @unchecked Sendable {
+    private let lock = NSLock()
+    private var finished = false
+    private let task: BGAppRefreshTask
+
+    init(_ task: BGAppRefreshTask) {
+        self.task = task
+    }
+
+    func finish(success: Bool) {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !finished else { return }
+        finished = true
+        task.setTaskCompleted(success: success)
     }
 }
 

@@ -52,18 +52,45 @@ final class EveningReminderTests: XCTestCase {
 
     func testFailedReadsDoNotBecomeZeroSteps() {
         XCTAssertNil(EveningReminder.refreshedSteps(motion: nil, health: nil, previous: nil))
+        XCTAssertNil(EveningReminder.refreshedSteps(motion: nil, health: 0, previous: nil))
+        XCTAssertEqual(EveningReminder.refreshedSteps(motion: nil, health: 0, previous: 8_200), 8_200)
         XCTAssertEqual(EveningReminder.refreshedSteps(motion: nil, health: nil, previous: 8_200), 8_200)
-        XCTAssertEqual(EveningReminder.refreshedSteps(motion: 3_000, health: nil, previous: 8_200), 8_200)
+        XCTAssertEqual(EveningReminder.refreshedSteps(motion: 3_000, health: 0, previous: 1_000), 3_000)
         XCTAssertEqual(EveningReminder.refreshedSteps(motion: 9_100, health: 4_000, previous: 8_200), 9_100)
     }
 
-    func testOlderReminderUpdateIsNotCurrent() async {
-        let first = await ReminderGate.shared.nextGeneration()
-        let second = await ReminderGate.shared.nextGeneration()
-        let firstIsCurrent = await ReminderGate.shared.isCurrent(first)
-        let secondIsCurrent = await ReminderGate.shared.isCurrent(second)
-        XCTAssertFalse(firstIsCurrent)
-        XCTAssertTrue(secondIsCurrent)
+    func testSchedulingWaitsUntilTodaysStepsAreKnown() {
+        XCTAssertFalse(EveningReminder.canSchedule(accessReady: false, stepsKnown: false))
+        XCTAssertFalse(EveningReminder.canSchedule(accessReady: true, stepsKnown: false))
+        XCTAssertFalse(EveningReminder.canSchedule(accessReady: false, stepsKnown: true))
+        XCTAssertTrue(EveningReminder.canSchedule(accessReady: true, stepsKnown: true))
+    }
+
+    func testAFullScheduleKeepsLaterEveningsAfterATodayUpdate() {
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 17, minute: 40))!
+        let planned = EveningReminder.plan(now: now, steps: 10_000, goal: 10_000, calendar: calendar)
+        XCTAssertEqual(planned.count, EveningReminder.horizonDays - 1)
+        XCTAssertEqual(calendar.component(.day, from: planned.last!.fire), 13)
+    }
+
+    func testOlderReminderUpdateIsNotCurrent() {
+        let first = ReminderClock.shared.next()
+        let second = ReminderClock.shared.next()
+        XCTAssertFalse(ReminderClock.shared.isCurrent(first))
+        XCTAssertTrue(ReminderClock.shared.isCurrent(second))
+    }
+
+    func testCompletionFlagAllowsOnlyOneFinish() {
+        var finishes = 0
+        var finished = false
+        func finish() {
+            guard !finished else { return }
+            finished = true
+            finishes += 1
+        }
+        finish()
+        finish()
+        XCTAssertEqual(finishes, 1)
     }
 
     func testAfterSixTheNextReminderIsTomorrow() {

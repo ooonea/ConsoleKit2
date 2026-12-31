@@ -40,7 +40,7 @@ final class StepStore: ObservableObject {
     private var liveUpdatesStart: Date?
     private var dayBoundaryObservers: [NSObjectProtocol] = []
     private var usingDemo = false
-    private var reminderGeneration = 0
+    private var stepsKnown = false
 
     private let requestedKey = "passi.didRequestAccess"
     private let healthRequestedKey = "stride.didRequestHealth"
@@ -120,7 +120,7 @@ final class StepStore: ObservableObject {
 
     /// The intro asks once. If that prompt is interrupted, a later launch asks again while permission is still undetermined.
     func askForNotificationsIfNeeded() async {
-        guard !needsIntro, !usingDemo else { return }
+        guard EveningReminder.canSchedule(accessReady: access == .ready, stepsKnown: stepsKnown), !needsIntro, !usingDemo else { return }
         if await EveningReminder.authorizationStatus() == .notDetermined {
             _ = await EveningReminder.requestAuthorization()
         }
@@ -210,6 +210,7 @@ final class StepStore: ObservableObject {
         guard generation == loadGeneration else { return }
         history = loadedHistory
         week = Array(history.suffix(7))
+        stepsKnown = true
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
         evaluateCelebration()
         evaluateAchievements()
@@ -299,26 +300,16 @@ final class StepStore: ObservableObject {
         evaluateCelebration()
         evaluateAchievements()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
-        syncTodayReminder()
+        // A live update rewrites the full schedule, so later evenings stay queued even if a previous schedule was interrupted.
+        syncReminder()
     }
 
     private func syncReminder() {
-        guard !needsIntro, !usingDemo else { return }
+        guard EveningReminder.canSchedule(accessReady: access == .ready, stepsKnown: stepsKnown), !needsIntro, !usingDemo else { return }
         let steps = steps
         let goal = goal
-        reminderGeneration += 1
-        let generation = reminderGeneration
+        let generation = EveningReminder.nextGeneration()
         Task { await EveningReminder.sync(steps: steps, goal: goal, generation: generation, calendar: calendar) }
-    }
-
-    /// Live steps can reach the goal between full reloads. Cancel or refresh today's reminder immediately.
-    private func syncTodayReminder() {
-        guard !needsIntro, !usingDemo else { return }
-        let steps = steps
-        let goal = goal
-        reminderGeneration += 1
-        let generation = reminderGeneration
-        Task { await EveningReminder.syncToday(steps: steps, goal: goal, generation: generation, calendar: calendar) }
     }
 
     private func evaluateAchievements() {
@@ -357,6 +348,7 @@ final class StepStore: ObservableObject {
         guard totalsDay != day else { return }
         totalsDay = day
         steps = 0
+        stepsKnown = false
         distanceMeters = nil
         floors = nil
     }
