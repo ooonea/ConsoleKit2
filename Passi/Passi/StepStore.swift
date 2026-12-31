@@ -30,8 +30,9 @@ final class StepStore: ObservableObject {
     private let health = HealthSteps()
     private var healthQuery: HKObserverQuery?
     private var loadGeneration = 0
-    /// The day the published totals belong to, so a missed midnight notification cannot carry them over.
-    private var totalsDay: Date?
+    /// The local day the published totals belong to, as a date stamp, so a missed midnight
+    /// notification cannot carry them over and a time-zone change within the same day does not clear them.
+    private var totalsDay: String?
     private let defaults: UserDefaults
     private let calendar: Calendar
     private var refreshTask: Task<Void, Never>?
@@ -304,8 +305,9 @@ final class StepStore: ObservableObject {
     }
 
     private func resetTotalsIfDayChanged(_ start: Date) {
-        guard totalsDay != start else { return }
-        totalsDay = start
+        let day = GoalStore.dayStamp(for: start, calendar: calendar)
+        guard totalsDay != day else { return }
+        totalsDay = day
         steps = 0
         distanceMeters = nil
         floors = nil
