@@ -337,6 +337,35 @@ final class StepStore: ObservableObject {
         _ = await queryPedometer(from: calendar.startOfDay(for: Date()), to: Date())
     }
 
+    /// Steps, distance, and floors for one day in the week strip. Today uses the values already on screen.
+    func detail(for day: DaySteps) async -> DayDetail {
+        let start = calendar.startOfDay(for: day.date)
+        if calendar.isDateInToday(start) {
+            return DayDetail(steps: steps, distanceMeters: distanceMeters, floors: floors)
+        }
+        #if DEBUG
+        if usingDemo {
+            return DayDetail(steps: day.steps, distanceMeters: nil, floors: nil)
+        }
+        #endif
+        let end = min(calendar.date(byAdding: .day, value: 1, to: start) ?? start, Date())
+        let sample = await queryPedometer(from: start, to: end)
+        let offset = calendar.dateComponents([.day], from: start, to: calendar.startOfDay(for: Date())).day ?? 0
+        let span = max(1, offset + 1)
+        let healthSteps = await health.dailyTotals(.stepCount, unit: .count(), days: span, calendar: calendar)?
+            .last { calendar.isDate($0.date, inSameDayAs: start) }?.steps
+        let healthDistance = await health.dailyTotals(.distanceWalkingRunning, unit: .meter(), days: span, calendar: calendar)?
+            .last { calendar.isDate($0.date, inSameDayAs: start) }
+            .map { Double($0.steps) }
+        let healthFloors = await health.dailyTotals(.flightsClimbed, unit: .count(), days: span, calendar: calendar)?
+            .last { calendar.isDate($0.date, inSameDayAs: start) }?.steps
+        return DayDetail(
+            steps: DayDetail.steps(strip: day.steps, motion: sample?.steps, health: healthSteps),
+            distanceMeters: [sample?.distance, healthDistance].compactMap { $0 }.max(),
+            floors: [sample?.floors, healthFloors].compactMap { $0 }.max()
+        )
+    }
+
     private func queryPedometer(from start: Date, to end: Date) async -> PedometerSample? {
         guard CMPedometer.isStepCountingAvailable() else { return nil }
         return await withCheckedContinuation { continuation in
