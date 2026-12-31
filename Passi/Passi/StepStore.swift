@@ -289,6 +289,7 @@ final class StepStore: ObservableObject {
         evaluateCelebration()
         evaluateAchievements()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
+        syncTodayReminder()
     }
 
     private func syncReminder() {
@@ -296,6 +297,14 @@ final class StepStore: ObservableObject {
         let steps = steps
         let goal = goal
         Task { await EveningReminder.sync(steps: steps, goal: goal, calendar: calendar) }
+    }
+
+    /// Live steps can reach the goal between full reloads. Cancel or refresh today's reminder immediately.
+    private func syncTodayReminder() {
+        guard !needsIntro, !usingDemo else { return }
+        let steps = steps
+        let goal = goal
+        Task { await EveningReminder.syncToday(steps: steps, goal: goal, calendar: calendar) }
     }
 
     private func evaluateAchievements() {

@@ -15,7 +15,7 @@ The bundle identifier stays `app.passi.counter`, so SideInstaller installs Strid
 
 The simulator has no motion sensor. In Debug, launch with `-PassiDemo` to see the interface with sample data. The intro is skipped in that demo.
 
-The 18:00 reminder is a local notification. It does not need a paid Apple Developer account, and it works in the SideInstaller build after you allow notifications. The count is updated when Stride is open and, when iOS allows it, by a refresh shortly before 18:00.
+The 18:00 reminder is a local notification. It does not need a paid Apple Developer account, and it works in the SideInstaller build after you allow notifications. Stride schedules the next two weeks of reminders in advance, so they keep arriving if the app stays closed. The count for today is updated when Stride is open, including as soon as live steps reach the goal.
 
 ## Privacy
 

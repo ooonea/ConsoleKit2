@@ -16,21 +16,34 @@ final class EveningReminderTests: XCTestCase {
         XCTAssertFalse(EveningReminder.shouldSend(steps: 10_000, goal: 10_000))
     }
 
-    func testReminderFiresTodayBeforeSixIfTheGoalIsOpen() {
+    func testLaterEveningsStayScheduledWhenTheAppCannotRefresh() {
         let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 17, minute: 10))!
-        let fire = EveningReminder.nextFire(after: now, steps: 4_000, goal: 10_000, calendar: calendar)
-        XCTAssertEqual(calendar.component(.day, from: fire!), 31)
-        XCTAssertEqual(calendar.component(.hour, from: fire!), 18)
+        let planned = EveningReminder.plan(now: now, steps: 4_000, goal: 10_000, calendar: calendar)
+
+        XCTAssertEqual(planned.count, EveningReminder.horizonDays)
+        XCTAssertEqual(planned.first?.remaining, 6_000)
+        XCTAssertEqual(calendar.component(.day, from: planned[0].fire), 31)
+        XCTAssertEqual(calendar.component(.hour, from: planned[0].fire), 18)
+        XCTAssertNil(planned[1].remaining)
+        XCTAssertEqual(calendar.component(.day, from: planned[1].fire), 1)
+        XCTAssertEqual(calendar.component(.month, from: planned[1].fire), 1)
+        XCTAssertEqual(Set(planned.map(\.id)).count, planned.count)
     }
 
-    func testReminderMovesToTomorrowAfterSixOrWhenTheGoalIsDone() {
-        let evening = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 18, minute: 0))!
-        let after = EveningReminder.nextFire(after: evening, steps: 4_000, goal: 10_000, calendar: calendar)
-        XCTAssertEqual(calendar.component(.day, from: after!), 1)
-        XCTAssertEqual(calendar.component(.month, from: after!), 1)
+    func testReachingTheGoalBeforeSixCancelsTodayAndKeepsLaterDays() {
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 17, minute: 59))!
+        let planned = EveningReminder.plan(now: now, steps: 10_000, goal: 10_000, calendar: calendar)
 
-        let afternoon = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 15))!
-        let done = EveningReminder.nextFire(after: afternoon, steps: 10_200, goal: 10_000, calendar: calendar)
-        XCTAssertEqual(calendar.component(.day, from: done!), 1)
+        XCTAssertEqual(planned.count, EveningReminder.horizonDays - 1)
+        XCTAssertFalse(planned.contains { calendar.component(.day, from: $0.fire) == 31 && calendar.component(.month, from: $0.fire) == 12 })
+        XCTAssertEqual(calendar.component(.day, from: planned[0].fire), 1)
+        XCTAssertNil(planned[0].remaining)
+    }
+
+    func testAfterSixTheNextReminderIsTomorrow() {
+        let evening = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 18, minute: 0))!
+        let planned = EveningReminder.plan(now: evening, steps: 4_000, goal: 10_000, calendar: calendar)
+        XCTAssertEqual(calendar.component(.day, from: planned[0].fire), 1)
+        XCTAssertEqual(planned.count, EveningReminder.horizonDays - 1)
     }
 }
