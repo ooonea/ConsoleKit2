@@ -25,6 +25,7 @@ final class StepStore: ObservableObject {
     @Published private(set) var celebrationCount = 0
     @Published private(set) var achievements: AchievementRecord
     @Published private(set) var achievementUnlockCount = 0
+    @Published private(set) var needsIntro: Bool
 
     private let pedometer = CMPedometer()
     private let health = HealthSteps()
@@ -39,9 +40,12 @@ final class StepStore: ObservableObject {
     private var liveUpdatesStart: Date?
     private var dayBoundaryObservers: [NSObjectProtocol] = []
     private var usingDemo = false
+    private var stepsKnown = false
+    private var notificationPromptInFlight = false
 
     private let requestedKey = "passi.didRequestAccess"
     private let healthRequestedKey = "stride.didRequestHealth"
+    private let introKey = "stride.didFinishIntro"
 
     init(defaults: UserDefaults = .standard, calendar: Calendar = .autoupdatingCurrent) {
         self.defaults = defaults
@@ -49,6 +53,12 @@ final class StepStore: ObservableObject {
         self.goal = GoalStore.load(defaults: defaults)
         self.week = Self.emptyWeek(calendar: calendar)
         self.achievements = AchievementStore.load(defaults: defaults)
+        #if DEBUG
+        let demo = ProcessInfo.processInfo.arguments.contains("-PassiDemo")
+        #else
+        let demo = false
+        #endif
+        self.needsIntro = !demo && !defaults.bool(forKey: introKey)
     }
 
     func start() {
@@ -68,6 +78,7 @@ final class StepStore: ObservableObject {
             // Installs updated from Passi already answered the motion prompt but were never asked about Health.
             await requestHealthIfNeeded()
             await refreshAuthorizationAndData()
+            await askForNotificationsIfNeeded()
         }
     }
 
@@ -83,6 +94,7 @@ final class StepStore: ObservableObject {
         await requestHealthIfNeeded()
         await primePedometerPermission()
         await refreshAuthorizationAndData()
+        await askForNotificationsIfNeeded()
     }
 
     func refresh() async {
@@ -98,6 +110,27 @@ final class StepStore: ObservableObject {
         GoalStore.save(goal, defaults: defaults)
         evaluateCelebration()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
+        syncReminder()
+    }
+
+    func finishIntro(goal newGoal: Int) async {
+        updateGoal(newGoal)
+        defaults.set(true, forKey: introKey)
+        needsIntro = false
+        await askForNotificationsIfNeeded()
+    }
+
+    /// Ask only after the intro is finished, access is ready, and today's steps are loaded.
+    /// A first launch can finish the intro before motion access, so the prompt is asked again once those are ready.
+    func askForNotificationsIfNeeded() async {
+        guard EveningReminder.shouldAskForNotifications(introFinished: !needsIntro, accessReady: access == .ready, stepsKnown: stepsKnown), !usingDemo else { return }
+        guard !notificationPromptInFlight else { return }
+        notificationPromptInFlight = true
+        defer { notificationPromptInFlight = false }
+        if await EveningReminder.authorizationStatus() == .notDetermined {
+            _ = await EveningReminder.requestAuthorization()
+        }
+        syncReminder()
     }
 
     func openSettings() {
@@ -183,9 +216,12 @@ final class StepStore: ObservableObject {
         guard generation == loadGeneration else { return }
         history = loadedHistory
         week = Array(history.suffix(7))
+        stepsKnown = true
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
         evaluateCelebration()
         evaluateAchievements()
+        // Steps are known only now. Ask here so a prompt skipped before access is not lost.
+        await askForNotificationsIfNeeded()
     }
 
     /// Daily steps for the last 30 days: the higher of Health and the motion sensor for each day.
@@ -271,6 +307,16 @@ final class StepStore: ObservableObject {
         evaluateCelebration()
         evaluateAchievements()
         WidgetSnapshotWriter.write(steps: steps, goal: goal)
+        // A live update rewrites the full schedule, so later evenings stay queued even if a previous schedule was interrupted.
+        syncReminder()
+    }
+
+    private func syncReminder() {
+        guard EveningReminder.canSchedule(accessReady: access == .ready, stepsKnown: stepsKnown), !needsIntro, !usingDemo else { return }
+        let steps = steps
+        let goal = goal
+        let generation = EveningReminder.nextGeneration()
+        Task { await EveningReminder.sync(steps: steps, goal: goal, generation: generation, calendar: calendar) }
     }
 
     private func evaluateAchievements() {
@@ -309,6 +355,7 @@ final class StepStore: ObservableObject {
         guard totalsDay != day else { return }
         totalsDay = day
         steps = 0
+        stepsKnown = false
         distanceMeters = nil
         floors = nil
     }

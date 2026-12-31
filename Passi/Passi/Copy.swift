@@ -20,6 +20,15 @@ enum Copy {
     static var save: String { String(localized: "save", defaultValue: "Save") }
     static var cancel: String { String(localized: "cancel", defaultValue: "Cancel") }
     static var done: String { String(localized: "done", defaultValue: "Done") }
+    static var introTitle: String { String(localized: "introTitle", defaultValue: "Every day,\na goal.") }
+    static var introBody: String { String(localized: "introBody", defaultValue: "Choose how many steps you want to walk.") }
+    static var introContinue: String { String(localized: "introContinue", defaultValue: "Continue") }
+    static func reminderBody(_ steps: String) -> String {
+        fill(String(localized: "reminderBody", defaultValue: "%@ steps left to reach your goal."), steps)
+    }
+    static var reminderSoon: String {
+        String(localized: "reminderSoon", defaultValue: "Open Stride to see how many steps are left.")
+    }
     static var allowTitle: String { String(localized: "allowTitle", defaultValue: "Your steps,\nat a glance.") }
     static var allowBody: String {
         String(localized: "allowBody", defaultValue: "Stride counts your steps with the iPhone motion sensor and, if you allow it, with Health, so steps from Apple Watch count too. Your data stays on your devices.")
