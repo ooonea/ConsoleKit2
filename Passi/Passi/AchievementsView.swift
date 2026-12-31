@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AchievementsView: View {
     @EnvironmentObject private var store: StepStore
+    @EnvironmentObject private var accent: AccentStore
     @Environment(\.dismiss) private var dismiss
 
     private var unlockedCount: Int {
@@ -41,7 +42,7 @@ struct AchievementsView: View {
                 .font(.system(size: 20, weight: .medium))
                 .foregroundStyle(unlocked ? Theme.paper : Theme.muted)
                 .frame(width: 48, height: 48)
-                .background(unlocked ? Theme.accent : Theme.card, in: Circle())
+                .background(unlocked ? accent.color : Theme.card, in: Circle())
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(Copy.achievementTitle(id))
@@ -54,7 +55,7 @@ struct AchievementsView: View {
                 if let date = store.achievements.unlocked[id.rawValue] {
                     Text(date.formatted(date: .abbreviated, time: .omitted))
                         .font(.system(.caption2, design: .rounded))
-                        .foregroundStyle(Theme.accent)
+                        .foregroundStyle(accent.color)
                 }
             }
             Spacer(minLength: 0)

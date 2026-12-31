@@ -17,6 +17,7 @@ Stride reads steps from Health when you allow it, so steps recorded by Apple Wat
 Features:
 - Today’s steps, distance, and floors
 - A daily goal you can change at any time
+- An accent color chosen from a short palette
 - The last 7 days on the main screen and the last 30 days in History
 - Achievements for daily goals, streaks, and lifetime totals
 - Widgets for the Home Screen and Lock Screen

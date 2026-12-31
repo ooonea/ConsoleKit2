@@ -23,11 +23,7 @@ struct IntroView: View {
             // Scroll when a short screen or larger text would otherwise push Continue out of reach.
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Stride")
-                        .font(.system(.footnote, design: .rounded).weight(.semibold))
-                        .tracking(1.4)
-                        .foregroundStyle(Theme.accent)
-                        .textCase(.uppercase)
+                    StrideWordmark()
                         .opacity(showName ? 1 : 0)
 
                     Text(Copy.introTitle)

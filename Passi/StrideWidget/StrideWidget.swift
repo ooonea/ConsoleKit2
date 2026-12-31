@@ -5,6 +5,7 @@ struct StepsEntry: TimelineEntry {
     let date: Date
     let steps: Int
     let goal: Int
+    let accent: Color
 
     var progress: Double {
         guard goal > 0 else { return 0 }
@@ -14,7 +15,7 @@ struct StepsEntry: TimelineEntry {
 
 struct StepsProvider: TimelineProvider {
     func placeholder(in context: Context) -> StepsEntry {
-        StepsEntry(date: Date(), steps: 6_420, goal: 10_000)
+        StepsEntry(date: Date(), steps: 6_420, goal: 10_000, accent: Color("AccentColor"))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (StepsEntry) -> Void) {
@@ -31,8 +32,14 @@ struct StepsProvider: TimelineProvider {
     }
 
     private func entry(at date: Date) -> StepsEntry {
-        let snapshot = WidgetSnapshot.load(from: UserDefaults(suiteName: WidgetSnapshot.appGroup))
-        return StepsEntry(date: date, steps: snapshot?.steps(at: date) ?? 0, goal: snapshot?.goal ?? 10_000)
+        let defaults = UserDefaults(suiteName: WidgetSnapshot.appGroup)
+        let snapshot = WidgetSnapshot.load(from: defaults)
+        return StepsEntry(
+            date: date,
+            steps: snapshot?.steps(at: date) ?? 0,
+            goal: snapshot?.goal ?? 10_000,
+            accent: WidgetAccent.color(from: defaults)
+        )
     }
 }
 
@@ -65,7 +72,7 @@ struct StepsWidgetView: View {
                     Circle().stroke(Color("Ink").opacity(0.1), lineWidth: 8)
                     Circle()
                         .trim(from: 0, to: entry.progress)
-                        .stroke(Color("AccentColor"), style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                        .stroke(entry.accent, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     Text(entry.steps.formatted())
                         .font(.system(.title3, design: .rounded).weight(.semibold))
