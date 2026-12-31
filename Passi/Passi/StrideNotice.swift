@@ -50,6 +50,17 @@ enum StrideNotice {
         fresh.filter { !announced.contains($0.rawValue) }
     }
 
+    /// Unlocks stay pending until a notice is actually posted, so a skipped first attempt can retry.
+    static func badgesAwaitingNotice(record: AchievementRecord, announced: Set<String>) -> [AchievementID] {
+        AchievementID.allCases.filter { record.isUnlocked($0) && !announced.contains($0.rawValue) }
+    }
+
+    static func eveningIdentifiers(for day: Date, calendar: Calendar = .current) -> [String] {
+        let scheduled = EveningReminder.identifier(for: day, calendar: calendar)
+        let live = eveningLiveID(for: day, calendar: calendar)
+        return [scheduled, live, scheduled + ".live", live + ".live"]
+    }
+
     static func eveningLiveID(for day: Date, calendar: Calendar = .current) -> String {
         eveningLivePrefix + GoalStore.dayStamp(for: day, calendar: calendar)
     }
@@ -112,7 +123,8 @@ enum StrideNotice {
             if let liveSteps {
                 return liveSteps >= goal && goal > 0 ? .show(Copy.goalNotice) : .hide
             }
-            return alreadyAnnouncedGoal ? .keep : .hide
+            // A failed second read must not hide a notice that was posted from a live count.
+            return .keep
         case .badge:
             return badgeStillUnlocked ? .keep : .hide
         }
@@ -131,18 +143,29 @@ enum StrideNotice {
 
         let todayID = EveningReminder.identifier(for: now, calendar: calendar)
         let liveID = eveningLiveID(for: now, calendar: calendar)
+        let eveningIDs = eveningIdentifiers(for: now, calendar: calendar)
         switch eveningShow(liveSteps: liveSteps, goal: goal) {
         case .hide:
-            center.removePendingNotificationRequests(withIdentifiers: [todayID, liveID])
-            center.removeDeliveredNotifications(withIdentifiers: [todayID, liveID])
+            center.removePendingNotificationRequests(withIdentifiers: eveningIDs)
+            center.removeDeliveredNotifications(withIdentifiers: eveningIDs)
         case .withoutCount:
             break
         case .remaining(let left):
-            guard !eveningAlreadyShownLive(now: now, calendar: calendar, defaults: defaults) else { return }
+            guard !eveningAlreadyShownLive(now: now, calendar: calendar, defaults: defaults) else {
+                center.removePendingNotificationRequests(withIdentifiers: [todayID])
+                return
+            }
+            let delivered = await center.deliveredNotifications()
+            let alreadyAlerted = delivered.contains { eveningIDs.contains($0.request.identifier) }
             let content = noticeContent(body: Copy.reminderBody(Formatting.steps(left)), kind: .evening)
+            // A second banner would repeat the 18:00 alert. If the scheduled notice already sounded, replace it quietly.
+            if alreadyAlerted {
+                content.sound = nil
+            }
+            center.removePendingNotificationRequests(withIdentifiers: [todayID])
             let request = UNNotificationRequest(identifier: liveID, content: content, trigger: nil)
             try? await center.add(request)
-            center.removeDeliveredNotifications(withIdentifiers: [todayID])
+            center.removeDeliveredNotifications(withIdentifiers: [todayID, todayID + ".live"])
             markEveningShownLive(now: now, calendar: calendar, defaults: defaults)
         }
     }
@@ -155,14 +178,17 @@ enum StrideNotice {
         guard authorized(settings.authorizationStatus) else { return }
         let content = noticeContent(body: Copy.goalNotice, kind: .goal)
         let request = UNNotificationRequest(identifier: goalID(for: now, calendar: calendar), content: content, trigger: nil)
-        try? await center.add(request)
+        do {
+            try await center.add(request)
+        } catch {
+            return
+        }
         GoalStore.markGoalAnnounced(now: now, defaults: defaults, calendar: calendar)
         await deliverEvening(liveSteps: liveSteps, goal: goal, now: now, calendar: calendar, defaults: defaults)
     }
 
-    static func announceBadges(_ fresh: [AchievementID], record: AchievementRecord, liveSteps: Int?, goal: Int, week: [DaySteps], now: Date = Date(), calendar: Calendar = .current, defaults: UserDefaults = .standard) async {
-        seedAnnouncedBadges(record: record, defaults: defaults)
-        let pending = badgesToAnnounce(fresh: fresh, announced: announcedBadges(defaults: defaults))
+    static func announceBadges(_ pendingUnlocks: [AchievementID], record: AchievementRecord, liveSteps: Int?, goal: Int, week: [DaySteps], now: Date = Date(), calendar: Calendar = .current, defaults: UserDefaults = .standard) async {
+        let pending = badgesToAnnounce(fresh: pendingUnlocks, announced: announcedBadges(defaults: defaults))
         guard !pending.isEmpty else { return }
         guard let liveSteps else { return }
 
@@ -179,8 +205,12 @@ enum StrideNotice {
         for id in confirmed {
             let content = noticeContent(body: Copy.badgeNotice(Copy.achievementTitle(id)), kind: .badge, badge: id)
             let request = UNNotificationRequest(identifier: badgeID(id), content: content, trigger: nil)
-            try? await center.add(request)
-            posted.append(id)
+            do {
+                try await center.add(request)
+                posted.append(id)
+            } catch {
+                continue
+            }
         }
         markBadgesAnnounced(posted, defaults: defaults)
     }

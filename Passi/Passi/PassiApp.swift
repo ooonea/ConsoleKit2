@@ -38,6 +38,8 @@ struct PassiApp: App {
                             await store.refresh()
                             await store.askForNotificationsIfNeeded()
                         }
+                    } else if phase == .background {
+                        EveningReminder.prepareBackgroundRefresh()
                     }
                 }
         }

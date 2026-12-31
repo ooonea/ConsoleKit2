@@ -38,4 +38,9 @@ enum GoalStore {
     static func markGoalAnnounced(now: Date = Date(), defaults: UserDefaults = .standard, calendar: Calendar = .current) {
         defaults.set(dayStamp(for: now, calendar: calendar), forKey: goalNoticeDayKey)
     }
+
+    static func clearGoalAnnounced(now: Date = Date(), defaults: UserDefaults = .standard, calendar: Calendar = .current) {
+        guard defaults.string(forKey: goalNoticeDayKey) == dayStamp(for: now, calendar: calendar) else { return }
+        defaults.removeObject(forKey: goalNoticeDayKey)
+    }
 }

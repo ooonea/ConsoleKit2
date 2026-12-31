@@ -51,11 +51,20 @@ final class StrideNoticeTests: XCTestCase {
             StrideNotice.presentation(kind: .goal, liveSteps: 10_000, goal: 10_000, alreadyAnnouncedGoal: true, badgeStillUnlocked: true),
             .show(Copy.goalNotice)
         )
+        XCTAssertEqual(
+            StrideNotice.presentation(kind: .goal, liveSteps: nil, goal: 10_000, alreadyAnnouncedGoal: true, badgeStillUnlocked: true),
+            .keep
+        )
     }
 
     func testBadgeNoticeAnnouncesOnlyAFreshUnlock() {
         XCTAssertEqual(StrideNotice.badgesToAnnounce(fresh: [.fiveThousand, .tenThousand], announced: ["fiveThousand"]), [.tenThousand])
         XCTAssertEqual(StrideNotice.badgesToAnnounce(fresh: [.firstSteps], announced: ["firstSteps"]), [])
+        var record = AchievementRecord()
+        record.unlocked[AchievementID.firstSteps.rawValue] = Date()
+        record.unlocked[AchievementID.fiveThousand.rawValue] = Date()
+        XCTAssertEqual(StrideNotice.badgesAwaitingNotice(record: record, announced: ["firstSteps"]), [.fiveThousand])
+        XCTAssertEqual(StrideNotice.badgesAwaitingNotice(record: record, announced: ["firstSteps", "fiveThousand"]), [])
         XCTAssertEqual(
             StrideNotice.presentation(kind: .badge, liveSteps: 5_000, goal: 10_000, alreadyAnnouncedGoal: false, badgeStillUnlocked: true),
             .keep
@@ -91,5 +100,15 @@ final class StrideNoticeTests: XCTestCase {
         let planned = EveningReminder.plan(now: now, steps: 4_000, goal: 10_000, calendar: calendar)
         XCTAssertTrue(planned.allSatisfy { $0.remaining == nil })
         XCTAssertEqual(planned.count, EveningReminder.horizonDays)
+    }
+
+    func testEveningCleanupIncludesTheLiveReplacement() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Rome")!
+        let day = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 18))!
+        let ids = StrideNotice.eveningIdentifiers(for: day, calendar: calendar)
+        XCTAssertTrue(ids.contains(EveningReminder.identifier(for: day, calendar: calendar)))
+        XCTAssertTrue(ids.contains(StrideNotice.eveningLiveID(for: day, calendar: calendar)))
+        XCTAssertTrue(ids.contains(EveningReminder.identifier(for: day, calendar: calendar) + ".live"))
     }
 }

@@ -30,7 +30,12 @@ final class StrideAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificati
         }
         switch StrideNotice.presentation(kind: kind, liveSteps: live, goal: goal, alreadyAnnouncedGoal: announcedGoal, badgeStillUnlocked: badgeStillUnlocked) {
         case .hide:
-            center.removeDeliveredNotifications(withIdentifiers: [notification.request.identifier])
+            if kind == .goal {
+                GoalStore.clearGoalAnnounced(now: now, calendar: calendar)
+            }
+            let ids = kind == .evening ? StrideNotice.eveningIdentifiers(for: now, calendar: calendar) : [notification.request.identifier]
+            center.removeDeliveredNotifications(withIdentifiers: ids)
+            center.removePendingNotificationRequests(withIdentifiers: ids)
             return []
         case .keep:
             return [.banner, .sound, .list]
@@ -42,10 +47,11 @@ final class StrideAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificati
                 return [.banner, .sound, .list]
             }
             let content = StrideNotice.noticeContent(body: body, kind: kind)
-            let identifier = notification.request.identifier + ".live"
+            let identifier = kind == .evening ? StrideNotice.eveningLiveID(for: now, calendar: calendar) : notification.request.identifier + ".live"
             try? await center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: nil))
             if kind == .evening, live != nil {
                 StrideNotice.markEveningShownLive(now: now, calendar: calendar)
+                center.removePendingNotificationRequests(withIdentifiers: [EveningReminder.identifier(for: now, calendar: calendar)])
             }
             return []
         }

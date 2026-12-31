@@ -150,12 +150,25 @@ enum EveningReminder {
         guard ReminderClock.shared.current() == startedAt else { return }
         let live = StrideNotice.liveSteps(motion: motion, health: healthRaw)
         let goal = GoalStore.load()
-        if Date() >= (calendar.date(bySettingHour: hour, minute: 0, second: 0, of: Date()) ?? Date()) {
-            await StrideNotice.deliverEvening(liveSteps: live, goal: goal, calendar: calendar)
+        let now = Date()
+        let fire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: now)
+        if let fire, now >= fire {
+            await StrideNotice.deliverEvening(liveSteps: live, goal: goal, now: now, calendar: calendar)
+        } else if let live, !shouldSend(steps: live, goal: goal) {
+            let ids = StrideNotice.eveningIdentifiers(for: now, calendar: calendar)
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
+            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ids)
         }
-        guard let steps = refreshedSteps(motion: motion, health: healthRaw, previous: previous) else { return }
+        guard let steps = refreshedSteps(motion: motion, health: healthRaw, previous: previous) else {
+            scheduleRefresh(around: now, planned: [], calendar: calendar)
+            return
+        }
         let generation = ReminderClock.shared.next()
         await sync(steps: steps, goal: goal, generation: generation, calendar: calendar)
+    }
+
+    static func prepareBackgroundRefresh(now: Date = Date(), calendar: Calendar = .current) {
+        scheduleRefresh(around: now, planned: [], calendar: calendar)
     }
 
     /// Fresh motion or Health reading. Nil when neither sensor answered. A saved count is not a live reading.
@@ -204,10 +217,9 @@ enum EveningReminder {
             try? await center.add(request)
         }
         if !shouldSend(steps: steps, goal: goal) {
-            let todayID = identifier(for: now, calendar: calendar)
-            let liveID = StrideNotice.eveningLiveID(for: now, calendar: calendar)
-            center.removePendingNotificationRequests(withIdentifiers: [todayID, liveID])
-            center.removeDeliveredNotifications(withIdentifiers: [todayID, liveID])
+            let ids = StrideNotice.eveningIdentifiers(for: now, calendar: calendar)
+            center.removePendingNotificationRequests(withIdentifiers: ids)
+            center.removeDeliveredNotifications(withIdentifiers: ids)
         }
         scheduleRefresh(around: now, planned: planned, calendar: calendar)
     }
@@ -223,6 +235,9 @@ enum EveningReminder {
             request.earliestBeginDate = todayFire
         } else if let next = planned.first?.fire {
             request.earliestBeginDate = next.addingTimeInterval(-30 * 60)
+        } else if let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)),
+                  let nextFire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: tomorrow) {
+            request.earliestBeginDate = nextFire
         } else {
             return
         }
